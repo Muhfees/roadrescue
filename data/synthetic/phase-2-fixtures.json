@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "0.1.0",
+  "taxonomyVersion": "0.1.0",
+  "datasetId": "roadrescue-phase-2-fixtures",
+  "datasetVersion": "0.1.0",
+  "createdOn": "2026-11-20",
+  "purpose": "fixture",
+  "provenance": {
+    "sourceKind": "synthetic",
+    "sourceReference": "Project-authored illustrations informed by the RoadRescue research proposal, sections 7.3 and 7.7, and the Phase 1 requirements.",
+    "creationMethod": "Hand-authored hypothetical reports and expected outcomes. Includes a reduced-observation variant and ambiguous and towing examples.",
+    "methodVersion": "0.1.0",
+    "seed": null,
+    "permissionReference": "Created for RoadRescue using fictional reports. Contains no contributed, participant or third-party case records.",
+    "permittedUses": ["schema_validation", "pipeline_smoke_test"],
+    "transformations": ["Coded observations and broad labels using the draft 0.1.0 taxonomy."]
+  },
+  "records": [
+    {
+      "recordId": "syn-001",
+      "familyId": "syn-family-001",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "car",
+        "ageGroup": "under_5_years",
+        "symptoms": ["does_not_start", "weak_cranking", "clicking_on_start", "dim_lights"]
+      },
+      "labels": {
+        "faultCategory": "battery_starting",
+        "faultBasis": "scenario_by_design",
+        "referenceService": "roadside_assistance",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-002",
+      "familyId": "syn-family-002",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "motorcycle",
+        "ageGroup": "unknown",
+        "symptoms": ["electrical_accessories_fail", "intermittent_electrical_power", "warning_light"]
+      },
+      "labels": {
+        "faultCategory": "electrical",
+        "faultBasis": "scenario_by_design",
+        "referenceService": "roadside_assistance",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-003",
+      "familyId": "syn-family-003",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "motorcycle",
+        "ageGroup": "5_to_9_years",
+        "symptoms": ["loss_of_power", "stalling", "rough_running"]
+      },
+      "labels": {
+        "faultCategory": "engine",
+        "faultBasis": "scenario_by_design",
+        "referenceService": "undetermined",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-004",
+      "familyId": "syn-family-004",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "car",
+        "ageGroup": "10_plus_years",
+        "symptoms": ["high_temperature_indication", "steam"]
+      },
+      "labels": {
+        "faultCategory": "cooling_overheating",
+        "faultBasis": "scenario_by_design",
+        "referenceService": "undetermined",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-005",
+      "familyId": "syn-family-005",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "motorcycle",
+        "ageGroup": "unknown",
+        "symptoms": ["tyre_pressure_loss", "visible_tyre_damage"]
+      },
+      "labels": {
+        "faultCategory": "tyre_wheel",
+        "faultBasis": "scenario_by_design",
+        "referenceService": "roadside_assistance",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-006",
+      "familyId": "syn-family-006",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "car",
+        "ageGroup": "5_to_9_years",
+        "symptoms": ["poor_braking", "brake_noise"]
+      },
+      "labels": {
+        "faultCategory": "brake",
+        "faultBasis": "scenario_by_design",
+        "referenceService": "undetermined",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-007",
+      "familyId": "syn-family-007",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "car",
+        "ageGroup": "10_plus_years",
+        "symptoms": ["low_fuel_indication", "stalling", "does_not_start"]
+      },
+      "labels": {
+        "faultCategory": "fuel_delivery",
+        "faultBasis": "scenario_by_design",
+        "referenceService": "roadside_assistance",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-008",
+      "familyId": "syn-family-008",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "motorcycle",
+        "ageGroup": "5_to_9_years",
+        "symptoms": ["difficulty_shifting", "drive_not_engaging"]
+      },
+      "labels": {
+        "faultCategory": "transmission_drivetrain",
+        "faultBasis": "scenario_by_design",
+        "referenceService": "undetermined",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-009",
+      "familyId": "syn-family-001",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "car",
+        "ageGroup": "under_5_years",
+        "symptoms": ["does_not_start", "clicking_on_start"]
+      },
+      "labels": {
+        "faultCategory": "battery_starting",
+        "faultBasis": "scenario_by_design",
+        "referenceService": "roadside_assistance",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-010",
+      "familyId": "syn-family-010",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "motorcycle",
+        "ageGroup": "unknown",
+        "symptoms": ["warning_light", "unusual_noise"]
+      },
+      "labels": {
+        "faultCategory": null,
+        "faultBasis": "insufficient_evidence",
+        "referenceService": "undetermined",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-011",
+      "familyId": "syn-family-011",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "car",
+        "ageGroup": "10_plus_years",
+        "symptoms": ["poor_braking", "visible_leak"]
+      },
+      "serviceContext": ["roadside_work_concern"],
+      "labels": {
+        "faultCategory": "brake",
+        "faultBasis": "scenario_by_design",
+        "referenceService": "towing",
+        "reviewStatus": "pending"
+      }
+    },
+    {
+      "recordId": "syn-012",
+      "familyId": "syn-family-012",
+      "sourceKind": "synthetic",
+      "observations": {
+        "vehicleType": "motorcycle",
+        "ageGroup": "under_5_years",
+        "symptoms": ["stalling", "unusual_noise"]
+      },
+      "serviceContext": ["vehicle_immobilized", "tow_requested"],
+      "labels": {
+        "faultCategory": null,
+        "faultBasis": "insufficient_evidence",
+        "referenceService": "towing",
+        "reviewStatus": "pending"
+      }
+    }
+  ]
+}

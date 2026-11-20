@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RoadRescue fault dataset, draft 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "taxonomyVersion", "datasetId", "datasetVersion", "createdOn", "purpose", "provenance", "records"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "taxonomyVersion": { "const": "0.1.0" },
+    "datasetId": { "$ref": "#/$defs/Identifier" },
+    "datasetVersion": { "$ref": "#/$defs/Version" },
+    "createdOn": { "type": "string", "format": "date" },
+    "purpose": { "enum": ["fixture", "candidate", "research"] },
+    "provenance": { "$ref": "#/$defs/Provenance" },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/Record" }
+    }
+  },
+  "if": { "properties": { "purpose": { "const": "fixture" } } },
+  "then": {
+    "properties": {
+      "provenance": {
+        "properties": {
+          "sourceKind": { "const": "synthetic" },
+          "permittedUses": { "items": { "enum": ["schema_validation", "pipeline_smoke_test"] } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Identifier": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,79}$" },
+    "Version": { "type": "string", "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$" },
+    "ProvenanceText": { "type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S" },
+    "SourceKind": {
+      "enum": ["synthetic", "expert_specified", "licensed_public", "observed_case"]
+    },
+    "VehicleType": { "enum": ["car", "motorcycle"] },
+    "AgeGroup": { "enum": ["under_5_years", "5_to_9_years", "10_plus_years", "unknown"] },
+    "FaultCategory": {
+      "enum": [
+        "battery_starting",
+        "electrical",
+        "engine",
+        "cooling_overheating",
+        "tyre_wheel",
+        "brake",
+        "fuel_delivery",
+        "transmission_drivetrain"
+      ]
+    },
+    "SymptomCode": {
+      "enum": [
+        "does_not_start",
+        "weak_cranking",
+        "clicking_on_start",
+        "dim_lights",
+        "electrical_accessories_fail",
+        "intermittent_electrical_power",
+        "warning_light",
+        "loss_of_power",
+        "stalling",
+        "rough_running",
+        "unusual_noise",
+        "vibration",
+        "high_temperature_indication",
+        "steam",
+        "smoke",
+        "visible_leak",
+        "tyre_pressure_loss",
+        "visible_tyre_damage",
+        "poor_braking",
+        "brake_noise",
+        "low_fuel_indication",
+        "difficulty_shifting",
+        "drive_not_engaging"
+      ]
+    },
+    "Observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vehicleType", "ageGroup", "symptoms"],
+      "properties": {
+        "vehicleType": { "$ref": "#/$defs/VehicleType" },
+        "ageGroup": { "$ref": "#/$defs/AgeGroup" },
+        "symptoms": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/SymptomCode" }
+        }
+      }
+    },
+    "ServiceContext": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["vehicle_immobilized", "collision_damage_reported", "roadside_work_concern", "tow_requested"]
+      }
+    },
+    "Labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["faultCategory", "faultBasis", "referenceService", "reviewStatus"],
+      "properties": {
+        "faultCategory": { "anyOf": [{ "$ref": "#/$defs/FaultCategory" }, { "type": "null" }] },
+        "faultBasis": {
+          "enum": ["scenario_by_design", "expert_judgment", "documented_service_evidence", "insufficient_evidence"]
+        },
+        "referenceService": { "enum": ["roadside_assistance", "towing", "undetermined"] },
+        "reviewStatus": { "enum": ["pending", "reviewed"] },
+        "reviewRef": { "$ref": "#/$defs/Identifier" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "faultCategory": { "type": "null" } } },
+          "then": { "properties": { "faultBasis": { "const": "insufficient_evidence" } } },
+          "else": { "properties": { "faultBasis": { "not": { "const": "insufficient_evidence" } } } }
+        },
+        {
+          "if": { "properties": { "reviewStatus": { "const": "reviewed" } } },
+          "then": { "required": ["reviewRef"] },
+          "else": { "not": { "required": ["reviewRef"] } }
+        }
+      ]
+    },
+    "Record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recordId", "familyId", "sourceKind", "observations", "labels"],
+      "properties": {
+        "recordId": { "$ref": "#/$defs/Identifier" },
+        "familyId": { "$ref": "#/$defs/Identifier" },
+        "sourceKind": { "$ref": "#/$defs/SourceKind" },
+        "observations": { "$ref": "#/$defs/Observations" },
+        "serviceContext": { "$ref": "#/$defs/ServiceContext" },
+        "labels": { "$ref": "#/$defs/Labels" }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceKind", "sourceReference", "creationMethod", "methodVersion", "seed", "permissionReference", "permittedUses", "transformations"],
+      "properties": {
+        "sourceKind": { "$ref": "#/$defs/SourceKind" },
+        "sourceReference": { "$ref": "#/$defs/ProvenanceText" },
+        "creationMethod": { "$ref": "#/$defs/ProvenanceText" },
+        "methodVersion": { "$ref": "#/$defs/Version" },
+        "seed": { "type": ["integer", "null"], "minimum": 0 },
+        "permissionReference": { "$ref": "#/$defs/ProvenanceText" },
+        "permittedUses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["schema_validation", "pipeline_smoke_test", "research_training", "research_evaluation", "redistribution"]
+          }
+        },
+        "transformations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ProvenanceText" }
+        }
+      }
+    }
+  }
+}

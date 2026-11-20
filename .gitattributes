@@ -1,0 +1,6 @@
+# These research inputs and outputs have published byte-level checksums.
+data/synthetic/workbook-v1/fault_dataset.csv -text
+data/synthetic/workbook-v1/generate_fault_dataset.py -text
+experiments/ml/runs/workbook-v1/*.json -text
+*.xlsx binary
+*.pdf binary

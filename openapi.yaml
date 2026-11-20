@@ -1,0 +1,805 @@
+openapi: 3.0.3
+info:
+  title: RoadRescue API
+  version: 0.2.0-draft
+  description: |
+    Draft research prototype contract. Predictions suggest broad service categories,
+    not mechanical diagnoses. HTTPS is required in deployed environments. Server
+    authorization, consent, transition and capacity checks apply to every operation.
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Local development only
+tags:
+  - name: Auth
+  - name: Vehicles
+  - name: Predictions
+  - name: Providers
+  - name: Recommendations
+  - name: Requests
+  - name: Admin
+paths:
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a traveler or provider; provider approval remains pending
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email, password, role]
+              properties:
+                email: {type: string, format: email}
+                password: {type: string, format: password, minLength: 12, maxLength: 128}
+                role: {type: string, enum: [traveler, provider]}
+      responses:
+        '201': {description: Account created}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate and receive a short-lived access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email, password]
+              properties:
+                email: {type: string, format: email}
+                password: {type: string, format: password}
+      responses:
+        '200':
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [accessToken, tokenType, expiresIn]
+                properties:
+                  accessToken: {type: string}
+                  tokenType: {type: string, enum: [Bearer]}
+                  expiresIn: {type: integer, minimum: 1, description: Seconds}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /vehicles:
+    get:
+      tags: [Vehicles]
+      summary: List the authenticated traveler's vehicles
+      responses:
+        '200':
+          description: Vehicles
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Vehicle'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+    post:
+      tags: [Vehicles]
+      summary: Add a vehicle owned by the authenticated traveler
+      requestBody: {$ref: '#/components/requestBodies/VehicleInput'}
+      responses:
+        '201':
+          description: Vehicle created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Vehicle'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /vehicles/{vehicleId}:
+    parameters:
+      - {$ref: '#/components/parameters/VehicleId'}
+    get:
+      tags: [Vehicles]
+      summary: Get an owned vehicle
+      responses:
+        '200':
+          description: Vehicle
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Vehicle'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    put:
+      tags: [Vehicles]
+      summary: Replace an owned vehicle profile
+      requestBody: {$ref: '#/components/requestBodies/VehicleInput'}
+      responses:
+        '200':
+          description: Updated vehicle
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Vehicle'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    delete:
+      tags: [Vehicles]
+      summary: Remove or archive an owned vehicle; historical requests remain intact
+      responses:
+        '204': {description: Removed or archived}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /predictions:
+    post:
+      tags: [Predictions]
+      summary: Predict a broad category from symptoms and an owned vehicle
+      description: Uses vehicle type, age band and reported symptoms under the draft Phase 2 taxonomy.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [vehicleId, symptoms]
+              properties:
+                vehicleId: {type: string}
+                symptoms: {$ref: '#/components/schemas/PredictionSymptoms'}
+      responses:
+        '200':
+          description: Prediction; low confidence must be displayed as uncertain
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Prediction'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /providers/me:
+    get:
+      tags: [Providers]
+      summary: Get the authenticated provider profile
+      responses:
+        '200':
+          description: Provider profile
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ProviderProfile'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+    put:
+      tags: [Providers]
+      summary: Update provider capabilities and consented service-area base point
+      description: Changes affecting approval may require administrator review before discovery.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ProviderProfileInput'}
+      responses:
+        '200':
+          description: Updated provider profile
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ProviderProfile'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /providers/me/status:
+    put:
+      tags: [Providers]
+      summary: Set provider availability
+      description: Server enforces approval, workload and active-job restrictions.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: {type: string, enum: [online, busy, offline]}
+      responses:
+        '200': {description: Status updated}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /recommendations:
+    post:
+      tags: [Recommendations]
+      summary: Find and rank eligible providers for a selected service category
+      description: |
+        Traveler authorizes use of the search point; provider discovery uses a
+        consented service-area base point, not a live tracking stream. An empty
+        list is valid. Missing ETA is null, never a fabricated estimate.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [vehicleId, selectedCategory, searchPoint, radiusKm, locationConsent]
+              properties:
+                vehicleId: {type: string}
+                selectedCategory: {$ref: '#/components/schemas/Category'}
+                searchPoint: {$ref: '#/components/schemas/Point'}
+                radiusKm: {type: number, exclusiveMinimum: true, minimum: 0, maximum: 100}
+                locationConsent: {type: boolean, enum: [true]}
+                towingRequired:
+                  type: boolean
+                  default: false
+                  description: Select towing capability even when a fault category is supplied.
+      responses:
+        '200':
+          description: Ranked eligible candidates; empty when none are available
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [candidates, generatedAt]
+                properties:
+                  generatedAt: {type: string, format: date-time}
+                  candidates:
+                    type: array
+                    items: {$ref: '#/components/schemas/Candidate'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /requests:
+    get:
+      tags: [Requests]
+      summary: List requests visible to the authenticated participant
+      responses:
+        '200':
+          description: Visible requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/ServiceRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+    post:
+      tags: [Requests]
+      summary: Create a request in searching state
+      description: The selected category may differ from the prediction; prediction is optional.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [vehicleId, symptoms, selectedCategory, searchPoint, locationConsent]
+              properties:
+                vehicleId: {type: string}
+                symptoms: {$ref: '#/components/schemas/Symptoms'}
+                selectedCategory: {$ref: '#/components/schemas/Category'}
+                predictionId: {type: string, description: Optional server-issued prediction reference}
+                searchPoint: {$ref: '#/components/schemas/Point'}
+                locationConsent: {type: boolean, enum: [true]}
+                towingRequired:
+                  type: boolean
+                  default: false
+                  description: Select towing capability even when a fault category is supplied.
+      responses:
+        '201':
+          description: Request created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ServiceRequest'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /requests/{requestId}:
+    parameters:
+      - {$ref: '#/components/parameters/RequestId'}
+    get:
+      tags: [Requests]
+      summary: Get a request visible to its authorized participants
+      responses:
+        '200':
+          description: Request details
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ServiceRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /requests/{requestId}/offers:
+    parameters:
+      - {$ref: '#/components/parameters/RequestId'}
+    post:
+      tags: [Requests]
+      summary: Traveler offers a searching request to one eligible provider
+      description: Recheck eligibility and enforce a single active offer atomically.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [providerId]
+              properties:
+                providerId: {type: string}
+      responses:
+        '201':
+          description: Offer created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Offer'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /offers/{offerId}/decision:
+    parameters:
+      - name: offerId
+        in: path
+        required: true
+        schema: {type: string}
+    post:
+      tags: [Requests]
+      summary: Intended provider accepts or rejects an unexpired offer
+      description: Acceptance checks request state, capacity, approval and offer expiry atomically.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [decision]
+              properties:
+                decision: {type: string, enum: [accept, reject]}
+      responses:
+        '200':
+          description: Updated offer
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Offer'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /requests/{requestId}/transitions:
+    parameters:
+      - {$ref: '#/components/parameters/RequestId'}
+    post:
+      tags: [Requests]
+      summary: Transition an authorized request
+      description: Server checks actor, current state and optimistic version; terminal states stop live sharing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [targetState, expectedVersion]
+              properties:
+                targetState: {type: string, enum: [en_route, arrived, in_service, completed, cancelled]}
+                expectedVersion: {type: integer, minimum: 0}
+                reason: {type: string, maxLength: 300}
+      responses:
+        '200':
+          description: Updated request
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ServiceRequest'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /requests/{requestId}/tow-escalations:
+    parameters:
+      - {$ref: '#/components/parameters/RequestId'}
+    post:
+      tags: [Requests]
+      summary: Create a linked towing request
+      description: Authorized traveler or assigned provider can request towing; a searching request may escalate when no mechanic is suitable. No assignment is implied.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason]
+              properties:
+                reason: {type: string, minLength: 1, maxLength: 300}
+      responses:
+        '201':
+          description: Linked tow request in searching state
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ServiceRequest'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /requests/{requestId}/location-consent:
+    parameters:
+      - {$ref: '#/components/parameters/RequestId'}
+    put:
+      tags: [Requests]
+      summary: Set the caller's active-request live-location sharing consent
+      description: Withdrawal stops future sharing immediately; retention follows the approved policy.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [shareLiveLocation]
+              properties:
+                shareLiveLocation: {type: boolean}
+      responses:
+        '200': {description: Consent setting recorded}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /requests/{requestId}/ratings:
+    parameters:
+      - {$ref: '#/components/parameters/RequestId'}
+    post:
+      tags: [Requests]
+      summary: Traveler rates their completed request once
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [score]
+              properties:
+                score: {type: integer, minimum: 1, maximum: 5}
+                comment: {type: string, maxLength: 500}
+      responses:
+        '201': {description: Rating recorded}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /device-tokens:
+    post:
+      tags: [Providers]
+      summary: Register a push token for the authenticated account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [token, platform]
+              properties:
+                token: {type: string, minLength: 1}
+                platform: {type: string, enum: [android, ios]}
+      responses:
+        '204': {description: Registered}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+    delete:
+      tags: [Providers]
+      summary: Remove a push token belonging to the authenticated account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: {type: string}
+      responses:
+        '204': {description: Removed}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /admin/providers:
+    get:
+      tags: [Admin]
+      summary: List provider profiles for administrative review
+      responses:
+        '200':
+          description: Provider profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/ProviderProfile'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /admin/providers/{providerId}/approval:
+    parameters:
+      - name: providerId
+        in: path
+        required: true
+        schema: {type: string}
+    put:
+      tags: [Admin]
+      summary: Approve or suspend a provider and record an audit event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [approvalStatus]
+              properties:
+                approvalStatus: {type: string, enum: [approved, suspended]}
+                reason: {type: string, maxLength: 300}
+      responses:
+        '200': {description: Approval status updated}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /admin/audit-logs:
+    get:
+      tags: [Admin]
+      summary: List authorized minimal operational audit records
+      responses:
+        '200':
+          description: Audit records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, action, occurredAt]
+                  properties:
+                    id: {type: string}
+                    actorId: {type: string}
+                    action: {type: string}
+                    occurredAt: {type: string, format: date-time}
+        '403': {$ref: '#/components/responses/Forbidden'}
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+  parameters:
+    VehicleId:
+      name: vehicleId
+      in: path
+      required: true
+      schema: {type: string}
+    RequestId:
+      name: requestId
+      in: path
+      required: true
+      schema: {type: string}
+  requestBodies:
+    VehicleInput:
+      required: true
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/VehicleInput'}
+  responses:
+    BadRequest:
+      description: Invalid input
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Unauthorized:
+      description: Missing or invalid authentication
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Forbidden:
+      description: Authenticated actor lacks permission
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    NotFound:
+      description: Resource absent or not visible to caller
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Conflict:
+      description: State, version, capacity or uniqueness conflict
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Unavailable:
+      description: A required dependency is unavailable; retry or use a manual path
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        requestId:
+          type: string
+          description: Correlation ID for tracing this error across logs.
+    Point:
+      type: object
+      additionalProperties: false
+      required: [latitude, longitude]
+      properties:
+        latitude: {type: number, minimum: -90, maximum: 90}
+        longitude: {type: number, minimum: -180, maximum: 180}
+    VehicleInput:
+      type: object
+      additionalProperties: false
+      required: [type]
+      properties:
+        type: {type: string, enum: [car, motorcycle]}
+        make: {type: string, maxLength: 80}
+        model: {type: string, maxLength: 80}
+        ageGroup:
+          type: string
+          maxLength: 40
+          description: Phase 2 prediction uses under_5_years, 5_to_9_years, 10_plus_years or unknown. Missing or unrecognized profile values map to unknown.
+    Vehicle:
+      type: object
+      additionalProperties: false
+      required: [id, type]
+      properties:
+        id: {type: string}
+        type: {$ref: '#/components/schemas/VehicleInput/properties/type'}
+        make: {$ref: '#/components/schemas/VehicleInput/properties/make'}
+        model: {$ref: '#/components/schemas/VehicleInput/properties/model'}
+        ageGroup: {$ref: '#/components/schemas/VehicleInput/properties/ageGroup'}
+    Symptoms:
+      type: array
+      maxItems: 30
+      uniqueItems: true
+      description: Reported symptom codes. An empty list is valid for a request with a manually selected service.
+      items: {$ref: '#/components/schemas/SymptomCode'}
+    PredictionSymptoms:
+      allOf:
+        - {$ref: '#/components/schemas/Symptoms'}
+        - type: array
+          minItems: 1
+          items: {$ref: '#/components/schemas/SymptomCode'}
+    SymptomCode:
+      type: string
+      description: Draft Phase 2 symptom code (taxonomy version 0.1.0).
+      enum:
+        - does_not_start
+        - weak_cranking
+        - clicking_on_start
+        - dim_lights
+        - electrical_accessories_fail
+        - intermittent_electrical_power
+        - warning_light
+        - loss_of_power
+        - stalling
+        - rough_running
+        - unusual_noise
+        - vibration
+        - high_temperature_indication
+        - steam
+        - smoke
+        - visible_leak
+        - tyre_pressure_loss
+        - visible_tyre_damage
+        - poor_braking
+        - brake_noise
+        - low_fuel_indication
+        - difficulty_shifting
+        - drive_not_engaging
+    FaultCategory:
+      type: string
+      description: Draft Phase 2 fault category (taxonomy version 0.1.0).
+      enum:
+        - battery_starting
+        - electrical
+        - engine
+        - cooling_overheating
+        - tyre_wheel
+        - brake
+        - fuel_delivery
+        - transmission_drivetrain
+    Category:
+      description: Selected service category. Use towing for an explicit tow selection.
+      oneOf:
+        - {$ref: '#/components/schemas/FaultCategory'}
+        - type: string
+          enum: [towing]
+    Prediction:
+      type: object
+      required: [id, category, confidence, probabilities, uncertain, modelVersion, disclaimer]
+      properties:
+        id: {type: string}
+        category: {$ref: '#/components/schemas/FaultCategory'}
+        confidence: {type: number, minimum: 0, maximum: 1}
+        probabilities:
+          type: object
+          additionalProperties: {type: number, minimum: 0, maximum: 1}
+          description: Model-supported FaultCategory codes mapped to probabilities. Values should sum approximately to one.
+        uncertain: {type: boolean}
+        modelVersion: {type: string}
+        disclaimer: {type: string, example: 'Decision support only; professional inspection is needed.'}
+    ProviderProfileInput:
+      type: object
+      additionalProperties: false
+      required: [displayName, vehicleTypes, specialties, equipment, towing, workloadLimit, serviceBase, serviceLocationConsent]
+      properties:
+        displayName: {type: string, minLength: 1, maxLength: 100}
+        vehicleTypes:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: {type: string, enum: [car, motorcycle]}
+        specialties:
+          type: array
+          items: {$ref: '#/components/schemas/FaultCategory'}
+        equipment:
+          type: array
+          items: {type: string}
+        towing: {type: boolean}
+        workloadLimit: {type: integer, minimum: 1, maximum: 20}
+        serviceBase: {$ref: '#/components/schemas/Point'}
+        serviceLocationConsent: {type: boolean, enum: [true]}
+        approximatePrice: {type: number, minimum: 0, nullable: true}
+        currency: {type: string, minLength: 3, maxLength: 3, nullable: true}
+    ProviderProfile:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - displayName
+        - vehicleTypes
+        - specialties
+        - equipment
+        - towing
+        - workloadLimit
+        - serviceBase
+        - serviceLocationConsent
+        - approvalStatus
+        - status
+        - activeJobs
+      properties:
+        id: {type: string}
+        displayName: {$ref: '#/components/schemas/ProviderProfileInput/properties/displayName'}
+        vehicleTypes: {$ref: '#/components/schemas/ProviderProfileInput/properties/vehicleTypes'}
+        specialties: {$ref: '#/components/schemas/ProviderProfileInput/properties/specialties'}
+        equipment: {$ref: '#/components/schemas/ProviderProfileInput/properties/equipment'}
+        towing: {$ref: '#/components/schemas/ProviderProfileInput/properties/towing'}
+        workloadLimit: {$ref: '#/components/schemas/ProviderProfileInput/properties/workloadLimit'}
+        serviceBase: {$ref: '#/components/schemas/ProviderProfileInput/properties/serviceBase'}
+        serviceLocationConsent: {$ref: '#/components/schemas/ProviderProfileInput/properties/serviceLocationConsent'}
+        approximatePrice: {$ref: '#/components/schemas/ProviderProfileInput/properties/approximatePrice'}
+        currency: {$ref: '#/components/schemas/ProviderProfileInput/properties/currency'}
+        approvalStatus: {type: string, enum: [pending, approved, suspended]}
+        status: {type: string, enum: [online, busy, offline]}
+        activeJobs: {type: integer, minimum: 0}
+    Candidate:
+      type: object
+      required: [providerId, displayName, score, etaMinutes, etaSource]
+      properties:
+        providerId: {type: string}
+        displayName: {type: string}
+        score: {type: number}
+        etaMinutes: {type: number, minimum: 0, nullable: true}
+        etaSource: {type: string, enum: [routing, estimated, unavailable]}
+        rating: {type: number, minimum: 1, maximum: 5, nullable: true}
+        approximatePrice: {type: number, minimum: 0, nullable: true}
+        currency: {type: string, nullable: true}
+        towing: {type: boolean}
+    ServiceRequest:
+      type: object
+      required: [id, vehicleId, symptoms, selectedCategory, state, version, createdAt]
+      properties:
+        id: {type: string}
+        vehicleId: {type: string}
+        symptoms: {$ref: '#/components/schemas/Symptoms'}
+        selectedCategory: {$ref: '#/components/schemas/Category'}
+        predictionId: {type: string, nullable: true}
+        parentRequestId: {type: string, nullable: true}
+        assignedProviderId: {type: string, nullable: true}
+        state:
+          type: string
+          enum: [searching, offered, assigned, en_route, arrived, in_service, awaiting_tow, completed, cancelled]
+        version: {type: integer, minimum: 0}
+        createdAt: {type: string, format: date-time}
+    Offer:
+      type: object
+      required: [id, requestId, providerId, status, expiresAt]
+      properties:
+        id: {type: string}
+        requestId: {type: string}
+        providerId: {type: string}
+        status: {type: string, enum: [pending, accepted, rejected, expired, cancelled]}
+        expiresAt: {type: string, format: date-time}

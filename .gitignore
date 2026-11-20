@@ -1,0 +1,38 @@
+# JavaScript and React Native
+node_modules/
+.expo/
+.expo-shared/
+web-build/
+coverage/
+dist/
+build/
+
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+# Keep the two outputs referenced by the project tracker for this synthetic run.
+/experiments/ml/runs/*
+!/experiments/ml/runs/workbook-v1/
+/experiments/ml/runs/workbook-v1/*
+!/experiments/ml/runs/workbook-v1/fault-bundle.json
+!/experiments/ml/runs/workbook-v1/comparison.json
+
+# Local configuration, credentials, and private data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/data/private/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
