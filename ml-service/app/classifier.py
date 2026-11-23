@@ -1,7 +1,9 @@
 """Fault classification inference engine for RoadRescue."""
 
-import uuid
+from pathlib import Path
 from typing import Dict, List, Optional
+import uuid
+import joblib
 import numpy as np
 
 try:
@@ -22,6 +24,8 @@ except ImportError:
         SymptomCode,
         VehicleType,
     )
+
+DEFAULT_MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "fault_classifier.joblib"
 
 # Ordered feature list matching Phase 2 taxonomy and experiments/ml
 FEATURE_NAMES: List[str] = [
@@ -68,13 +72,18 @@ CATEGORIES: List[FaultCategory] = [
 ]
 
 UNCERTAINTY_THRESHOLD: float = 0.50
-MODEL_VERSION: str = "0.1.0-synthetic-baseline"
+MODEL_VERSION: str = "0.1.0-logistic-regression"
 
 
 class FaultClassifier:
     """Predicts broad fault category based on vehicle type, age band, and symptoms."""
 
     def __init__(self, model=None, threshold: float = UNCERTAINTY_THRESHOLD, version: str = MODEL_VERSION):
+        if model is None and DEFAULT_MODEL_PATH.exists():
+            try:
+                model = joblib.load(DEFAULT_MODEL_PATH)
+            except Exception:
+                model = None
         self.model = model
         self.threshold = threshold
         self.version = version
