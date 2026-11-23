@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: RoadRescue API
-  version: 0.2.0-draft
+  version: 0.3.0-draft
   description: |
     Draft research prototype contract. Predictions suggest broad service categories,
     not mechanical diagnoses. HTTPS is required in deployed environments. Server
@@ -202,6 +202,27 @@ paths:
         '400': {$ref: '#/components/responses/BadRequest'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '409': {$ref: '#/components/responses/Conflict'}
+  /providers/me/location-consent:
+    put:
+      tags: [Providers]
+      summary: Grant or withdraw use of the provider service-base point for discovery
+      description: Withdrawal immediately excludes the provider from discovery and new offers. Existing jobs and per-request live-location consent are separate. Re-granting requires a valid service base; retention follows the approved policy.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [serviceLocationConsent]
+              properties:
+                serviceLocationConsent: {type: boolean}
+      responses:
+        '200': {description: Discovery consent recorded}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
   /recommendations:
     post:
       tags: [Recommendations]
@@ -209,7 +230,10 @@ paths:
       description: |
         Traveler authorizes use of the search point; provider discovery uses a
         consented service-area base point, not a live tracking stream. An empty
-        list is valid. Missing ETA is null, never a fabricated estimate.
+        list is valid. Missing ETA is null, never a fabricated estimate. Candidates
+        must fall within the traveler search radius and the provider service radius.
+        A provider that withdrew discovery consent is excluded. Exact provider base
+        coordinates are not included in the candidate response.
       requestBody:
         required: true
         content:
@@ -364,7 +388,7 @@ paths:
     post:
       tags: [Requests]
       summary: Transition an authorized request
-      description: Server checks actor, current state and optimistic version; terminal states stop live sharing.
+      description: Server enforces the lifecycle and actor table in design.md and checks optimistic version. Cancellation requires a reason. Closing an awaiting_tow parent requires a completed child; the assigned original provider closes it, or the owner if unassigned. Terminal states stop live sharing and release reserved capacity exactly once.
       requestBody:
         required: true
         content:
@@ -393,7 +417,7 @@ paths:
     post:
       tags: [Requests]
       summary: Create a linked towing request
-      description: Authorized traveler or assigned provider can request towing; a searching request may escalate when no mechanic is suitable. No assignment is implied.
+      description: From searching, arrived or in_service, the owner or assigned provider may escalate with an expected version. Atomically put the parent in awaiting_tow and create one active child in searching with selectedCategory towing and towingRequired true. Direct tow requests cannot escalate again. Reject stale versions and duplicate active children. Parent capacity remains reserved until explicit completion or cancellation. No tow assignment is implied.
       requestBody:
         required: true
         content:
@@ -401,9 +425,10 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [reason]
+              required: [reason, expectedVersion]
               properties:
                 reason: {type: string, minLength: 1, maxLength: 300}
+                expectedVersion: {type: integer, minimum: 0}
       responses:
         '201':
           description: Linked tow request in searching state
@@ -419,7 +444,7 @@ paths:
     put:
       tags: [Requests]
       summary: Set the caller's active-request live-location sharing consent
-      description: Withdrawal stops future sharing immediately; retention follows the approved policy.
+      description: Consent defaults to false per sender and request. Sharing requires an assigned counterparty and state assigned, en_route, arrived, in_service or awaiting_tow. A child towing request requires its own consent. Withdrawal stops future sharing immediately; retention follows the approved policy.
       requestBody:
         required: true
         content:
@@ -714,7 +739,7 @@ components:
     ProviderProfileInput:
       type: object
       additionalProperties: false
-      required: [displayName, vehicleTypes, specialties, equipment, towing, workloadLimit, serviceBase, serviceLocationConsent]
+      required: [displayName, vehicleTypes, specialties, equipment, towing, workloadLimit, serviceBase, serviceRadiusKm, serviceLocationConsent]
       properties:
         displayName: {type: string, minLength: 1, maxLength: 100}
         vehicleTypes:
@@ -731,7 +756,8 @@ components:
         towing: {type: boolean}
         workloadLimit: {type: integer, minimum: 1, maximum: 20}
         serviceBase: {$ref: '#/components/schemas/Point'}
-        serviceLocationConsent: {type: boolean, enum: [true]}
+        serviceRadiusKm: {type: number, exclusiveMinimum: true, minimum: 0, maximum: 100}
+        serviceLocationConsent: {type: boolean, description: False keeps the profile out of discovery and new offers.}
         approximatePrice: {type: number, minimum: 0, nullable: true}
         currency: {type: string, minLength: 3, maxLength: 3, nullable: true}
     ProviderProfile:
@@ -746,6 +772,7 @@ components:
         - towing
         - workloadLimit
         - serviceBase
+        - serviceRadiusKm
         - serviceLocationConsent
         - approvalStatus
         - status
@@ -759,6 +786,7 @@ components:
         towing: {$ref: '#/components/schemas/ProviderProfileInput/properties/towing'}
         workloadLimit: {$ref: '#/components/schemas/ProviderProfileInput/properties/workloadLimit'}
         serviceBase: {$ref: '#/components/schemas/ProviderProfileInput/properties/serviceBase'}
+        serviceRadiusKm: {$ref: '#/components/schemas/ProviderProfileInput/properties/serviceRadiusKm'}
         serviceLocationConsent: {$ref: '#/components/schemas/ProviderProfileInput/properties/serviceLocationConsent'}
         approximatePrice: {$ref: '#/components/schemas/ProviderProfileInput/properties/approximatePrice'}
         currency: {$ref: '#/components/schemas/ProviderProfileInput/properties/currency'}
@@ -780,12 +808,13 @@ components:
         towing: {type: boolean}
     ServiceRequest:
       type: object
-      required: [id, vehicleId, symptoms, selectedCategory, state, version, createdAt]
+      required: [id, vehicleId, symptoms, selectedCategory, towingRequired, state, version, createdAt, history]
       properties:
         id: {type: string}
         vehicleId: {type: string}
         symptoms: {$ref: '#/components/schemas/Symptoms'}
         selectedCategory: {$ref: '#/components/schemas/Category'}
+        towingRequired: {type: boolean, description: Persisted service requirement; true for any explicit or linked towing request.}
         predictionId: {type: string, nullable: true}
         parentRequestId: {type: string, nullable: true}
         assignedProviderId: {type: string, nullable: true}
@@ -794,6 +823,20 @@ components:
           enum: [searching, offered, assigned, en_route, arrived, in_service, awaiting_tow, completed, cancelled]
         version: {type: integer, minimum: 0}
         createdAt: {type: string, format: date-time}
+        history:
+          type: array
+          minItems: 1
+          description: Authorized state history without coordinates or unrelated personal data.
+          items: {$ref: '#/components/schemas/StatusEvent'}
+    StatusEvent:
+      type: object
+      required: [id, state, actorType, occurredAt, version]
+      properties:
+        id: {type: string}
+        state: {$ref: '#/components/schemas/ServiceRequest/properties/state'}
+        actorType: {type: string, enum: [traveler, provider, admin, system]}
+        occurredAt: {type: string, format: date-time}
+        version: {type: integer, minimum: 0}
     Offer:
       type: object
       required: [id, requestId, providerId, status, expiresAt]

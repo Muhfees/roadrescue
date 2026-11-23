@@ -1,0 +1,134 @@
+{
+  "checkedAtUtc": "2026-11-23T05:08:30.598573+00:00",
+  "purpose": "Phase 1 document and contract checks; no application or participant evaluation",
+  "versions": {
+    "openapi-spec-validator": "0.7.2",
+    "openapi-schema-validator": "0.6.3",
+    "PyYAML": "6.0.2"
+  },
+  "checks": [
+    {
+      "check": "OpenAPI 3.0.3 formal validation",
+      "status": "passed",
+      "detail": "Complete specification accepted by openapi-spec-validator."
+    },
+    {
+      "check": "FaultCategory agrees with dataset",
+      "status": "passed",
+      "detail": "Compared all codes and their order."
+    },
+    {
+      "check": "SymptomCode agrees with dataset",
+      "status": "passed",
+      "detail": "Compared all codes and their order."
+    },
+    {
+      "check": "All requirements have unique planned verification cases",
+      "status": "passed",
+      "detail": "21 functional and 12 non-functional requirements; implementation cases remain unexecuted."
+    },
+    {
+      "check": "State diagram agrees with API",
+      "status": "passed",
+      "detail": "Compared every request-state name."
+    },
+    {
+      "check": "All five diagrams parsed and rendered",
+      "status": "passed",
+      "detail": "Render evidence matches the current design checksum; visual review is recorded separately."
+    },
+    {
+      "check": "Manual towing permits empty symptoms",
+      "status": "passed",
+      "detail": "Accepted as intended."
+    },
+    {
+      "check": "Unknown symptom rejected",
+      "status": "passed",
+      "detail": "Rejected as intended."
+    },
+    {
+      "check": "Prediction requires a symptom",
+      "status": "passed",
+      "detail": "Rejected as intended."
+    },
+    {
+      "check": "Supported prediction symptoms accepted",
+      "status": "passed",
+      "detail": "Accepted as intended."
+    },
+    {
+      "check": "Duplicate prediction symptoms rejected",
+      "status": "passed",
+      "detail": "Rejected as intended."
+    },
+    {
+      "check": "Discovery requires traveler consent",
+      "status": "passed",
+      "detail": "Rejected as intended."
+    },
+    {
+      "check": "Radius over 100 km rejected",
+      "status": "passed",
+      "detail": "Rejected as intended."
+    },
+    {
+      "check": "Invalid coordinates rejected",
+      "status": "passed",
+      "detail": "Rejected as intended."
+    },
+    {
+      "check": "Withheld provider consent accepted",
+      "status": "passed",
+      "detail": "Accepted as intended."
+    },
+    {
+      "check": "Provider radius must be positive",
+      "status": "passed",
+      "detail": "Rejected as intended."
+    },
+    {
+      "check": "Discovery consent withdrawal accepted",
+      "status": "passed",
+      "detail": "Accepted as intended."
+    },
+    {
+      "check": "Tow escalation needs a version",
+      "status": "passed",
+      "detail": "Rejected as intended."
+    },
+    {
+      "check": "Tow reason and version accepted",
+      "status": "passed",
+      "detail": "Accepted as intended."
+    },
+    {
+      "check": "Public admin registration rejected",
+      "status": "passed",
+      "detail": "Rejected as intended."
+    },
+    {
+      "check": "Rating above five rejected",
+      "status": "passed",
+      "detail": "Rejected as intended."
+    },
+    {
+      "check": "Request response retains towing and history",
+      "status": "passed",
+      "detail": "Required fields support service context and FR-13."
+    }
+  ],
+  "passed": 22,
+  "failed": 0,
+  "sourceSha256": {
+    "requirements.md": "b4357b95dd0a20da45031bc2dc3505197080f7a1577ee37b4967ef2b2c7ec2cb",
+    "design.md": "a8891353f4ab72db047a6ed3f774ec8beed468c43c901d6390bece77829b1b5a",
+    "openapi.yaml": "dba3d8281f5c5cf8728e98c190d652e1e04443ccbfa6aa2a3d09f85cffda8a14",
+    "research-instruments.md": "fe99ae51783a5efda05562bc10af41d9e5ab0745ae32ac04ae133949dde1a02f",
+    "docs/phase-1/verification-matrix.csv": "70e67546027a3361a72e04d2a749a2f87cbf883e960a8116868a6943c83f644b"
+  },
+  "limitations": [
+    "Schema examples do not execute authorization, transitions or capacity handling.",
+    "These checks do not establish supervisor approval, ethics approval or participant findings."
+  ]
+}

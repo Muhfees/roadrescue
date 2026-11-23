@@ -36,3 +36,6 @@ venv/
 # Operating-system files
 .DS_Store
 Thumbs.db
+
+# Local verification previews and backups
+/tmp/

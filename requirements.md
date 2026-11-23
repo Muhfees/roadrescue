@@ -61,7 +61,7 @@ These characteristics are a selected evaluation subset of ISO/IEC 25010:2023. Sp
 
 ## User stories and acceptance criteria
 
-1. **Traveler reports symptoms.** As a traveler I want to enter symptoms in ordinary language or by selection so I can seek an appropriate service. **Accept:** choose a supported vehicle, submit at least one valid symptom, see the category, confidence/uncertain indication and disclaimer, and edit the category (FR-02–05).
+1. **Traveler reports symptoms.** As a traveler I want to select symptoms with plain-language labels so I can seek an appropriate service. **Accept:** choose a supported vehicle, submit at least one valid symptom code for prediction, see the category, confidence/uncertain indication and disclaimer, and edit the category (FR-02–05). A manually selected service or towing request may have no symptoms. Free-text classification is outside the initial API contract.
 2. **Traveler chooses help.** As a traveler I want compatible available providers with ETA information so I can make a choice. **Accept:** only eligible providers appear, explanations distinguish unavailable ETA, and no results offers retry/towing (FR-08–10, 21).
 3. **Provider handles an offer.** As a provider I want to change status and accept or reject an offer so I control my workload. **Accept:** only an eligible intended provider acts before expiry, acceptance assigns once, rejection closes the offer, and both parties receive the update (FR-07, 11–12).
 4. **Traveler follows a request.** As a traveler I want to see request progress and authorized provider location during an active job. **Accept:** location requires permission, access is restricted, and sharing stops on completion/cancellation or withdrawal (FR-12–13, 18).
@@ -83,3 +83,7 @@ These characteristics are a selected evaluation subset of ISO/IEC 25010:2023. Sp
 | RQ8; H5 | Consenting user/provider task observations, SUS and open feedback | No invented scores; agree an acceptability threshold and analysis before reviewing real data. |
 
 For H1, statistical significance, effect size, sampling unit and uncertainty must be specified before evaluation. For H2–H3, compare appropriately controlled variants rather than attributing the whole system-versus-baseline difference to one feature.
+
+## Phase 1 review baseline
+
+Reviewed locally on 23 November 2026. [Requirement verification matrix](docs/phase-1/verification-matrix.csv) maps all 21 functional and 12 non-functional requirements to their design/contract responsibility and a planned verification case. These are planned implementation tests, not executed application tests. [Review decisions](docs/phase-1/supervisor-review.md) identify the choices requiring supervisor or stakeholder agreement. The [Phase 1 review pack](docs/phase-1/README.md) records technical evidence and the remaining participant work.

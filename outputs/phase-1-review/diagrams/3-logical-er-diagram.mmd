@@ -1,0 +1,98 @@
+erDiagram
+  USER ||--o{ VEHICLE : owns
+  USER ||--o| PROVIDER_PROFILE : has
+  USER ||--o{ REQUEST : creates
+  VEHICLE ||--o{ REQUEST : involved_in
+  PROVIDER_PROFILE ||--o{ OFFER : receives
+  PROVIDER_PROFILE o|--o{ REQUEST : assigned_to
+  REQUEST ||--o{ OFFER : has
+  REQUEST ||--o{ STATUS_EVENT : records
+  REQUEST ||--o| RATING : receives
+  REQUEST ||--o{ LOCATION_SAMPLE : permits
+  USER ||--o{ DEVICE_TOKEN : registers
+  REQUEST o|--o{ REQUEST : escalates_to
+  USER ||--o{ AUDIT_LOG : performs
+  USER {
+    string id PK
+    string role "traveler, provider, admin"
+    string email UK
+    string passwordHash
+    string accountStatus
+  }
+  VEHICLE {
+    string id PK
+    string ownerId FK
+    string type "car or motorcycle"
+    string make
+    string model
+    string ageGroup
+  }
+  PROVIDER_PROFILE {
+    string id PK
+    string userId FK
+    string approvalStatus
+    string status "online, busy, offline"
+    string_array vehicleTypes
+    string_array specialties
+    string_array equipment
+    int activeJobs
+    int workloadLimit
+    boolean towing
+    number serviceRadiusKm
+    boolean serviceLocationConsent
+  }
+  REQUEST {
+    string id PK
+    string travelerId FK
+    string vehicleId FK
+    string parentRequestId FK
+    string selectedCategory
+    string predictedCategory
+    number predictionConfidence
+    string modelVersion
+    boolean towingRequired
+    int version
+    string state
+    string assignedProviderId FK
+    datetime createdAt
+  }
+  OFFER {
+    string id PK
+    string requestId FK
+    string providerId FK
+    string status
+    datetime expiresAt
+  }
+  STATUS_EVENT {
+    string id PK
+    string requestId FK
+    string actorId FK
+    string state
+    datetime at
+  }
+  RATING {
+    string id PK
+    string requestId FK
+    string travelerId FK
+    int score
+  }
+  LOCATION_SAMPLE {
+    string id PK
+    string requestId FK
+    string userId FK
+    number latitude
+    number longitude
+    datetime capturedAt
+    datetime expiresAt
+  }
+  DEVICE_TOKEN {
+    string id PK
+    string userId FK
+    string tokenHashOrEncryptedValue
+  }
+  AUDIT_LOG {
+    string id PK
+    string actorId FK
+    string action
+    datetime at
+  }

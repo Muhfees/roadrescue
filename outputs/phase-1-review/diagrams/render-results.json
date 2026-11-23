@@ -1,0 +1,48 @@
+{
+  "renderer": "Mermaid 11.12.2",
+  "browser": "158.0.8127.36",
+  "source": "design.md",
+  "sourceSha256": "a8891353f4ab72db047a6ed3f774ec8beed468c43c901d6390bece77829b1b5a",
+  "diagrams": [
+    {
+      "title": "Use cases",
+      "basename": "1-use-cases",
+      "width": 1168.828125,
+      "height": 849,
+      "parse": "passed",
+      "render": "passed"
+    },
+    {
+      "title": "Architecture",
+      "basename": "2-architecture",
+      "width": 1645.4609375,
+      "height": 805.6015625,
+      "parse": "passed",
+      "render": "passed"
+    },
+    {
+      "title": "Logical ER diagram",
+      "basename": "3-logical-er-diagram",
+      "width": 2165.15625,
+      "height": 2172.900146484375,
+      "parse": "passed",
+      "render": "passed"
+    },
+    {
+      "title": "Request and matching sequence",
+      "basename": "4-request-and-matching-sequence",
+      "width": 1260,
+      "height": 1264,
+      "parse": "passed",
+      "render": "passed"
+    },
+    {
+      "title": "Request state and transitions",
+      "basename": "5-request-state-and-transitions",
+      "width": 1552.583984375,
+      "height": 999.5999755859375,
+      "parse": "passed",
+      "render": "passed"
+    }
+  ]
+}

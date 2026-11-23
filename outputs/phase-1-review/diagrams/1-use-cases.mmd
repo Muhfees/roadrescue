@@ -1,0 +1,17 @@
+flowchart LR
+  T[Traveler] --> A[Register and sign in]
+  T --> B[Manage vehicle]
+  T --> C[Report symptoms and review prediction]
+  T --> D[Choose provider and request help]
+  T --> E[Track request and rate completed service]
+  T --> F[Request towing]
+  P[Mechanic / towing provider] --> A
+  P --> G[Maintain capability and availability]
+  P --> H[Accept or reject offer]
+  P --> I[Update status and request towing]
+  AD[Administrator] --> J[Review, approve or suspend provider]
+  AD --> K[Review authorized operational records]
+  C --> L[Predict broad category]
+  D --> M[Filter and rank providers]
+  F --> M
+  I --> F

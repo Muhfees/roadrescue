@@ -4,6 +4,8 @@ The repository contains draft research and design materials for supervisor revie
 
 The [research proposal](docs/research/RoadRescue_ML_Research_Proposal.pdf) defines the project scope. The [working project tracker](outputs/roadrescue-project-tracker/RoadRescue_Project_Tracker.xlsx) records task status, review decisions and remaining work.
 
+The [Phase 1 review pack](docs/phase-1/README.md), updated 23 November 2026, contains checked diagrams, contract validation, a requirement verification matrix and prepared supervisor/ethics/collection materials. Phase 1 is 7/12 complete; actual approvals and participant research remain open.
+
 ## Phase 1 — Requirements and design
 
 1. `requirements.md` — scope, functional and non-functional requirements, stories, traceability and verification.
@@ -32,7 +34,7 @@ Open Markdown files in a Mermaid-capable viewer such as GitHub or VS Code with a
 - [ ] A mechanic reviews categories, safety wording and towing examples.
 - [ ] Ethics committee approves recruitment, instruments, consent and data handling before collection.
 - [ ] Team checks API contract against implementation as later phases proceed.
-- [ ] Verify diagrams in a Mermaid-capable viewer and validate `openapi.yaml` with an OpenAPI 3 validator.
+- [x] Verify all five diagrams and formally validate `openapi.yaml`; see the [validation record](docs/phase-1/validation-review.md) for the 23 November checks.
 
 ## Local contract check
 

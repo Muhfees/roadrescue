@@ -58,6 +58,7 @@ erDiagram
   USER ||--o{ REQUEST : creates
   VEHICLE ||--o{ REQUEST : involved_in
   PROVIDER_PROFILE ||--o{ OFFER : receives
+  PROVIDER_PROFILE o|--o{ REQUEST : assigned_to
   REQUEST ||--o{ OFFER : has
   REQUEST ||--o{ STATUS_EVENT : records
   REQUEST ||--o| RATING : receives
@@ -91,6 +92,8 @@ erDiagram
     int activeJobs
     int workloadLimit
     boolean towing
+    number serviceRadiusKm
+    boolean serviceLocationConsent
   }
   REQUEST {
     string id PK
@@ -101,6 +104,8 @@ erDiagram
     string predictedCategory
     number predictionConfidence
     string modelVersion
+    boolean towingRequired
+    int version
     string state
     string assignedProviderId FK
     datetime createdAt
@@ -164,10 +169,10 @@ sequenceDiagram
   API->>ML: Validated model inputs
   ML-->>API: Probabilities, model version and uncertainty
   API-->>App: Prediction and decision-support disclaimer
-  T->>App: Confirm or change category; request candidates
+  T->>App: Confirm or change category and request candidates
   App->>API: POST /recommendations
   API->>DB: Find approved, online candidates
-  API->>API: Check radius, capability and capacity; rank
+  API->>API: Check radius, capability and capacity, then rank
   API-->>App: Eligible candidates and ETA availability
   T->>App: Select provider
   App->>API: POST /requests and POST /requests/{id}/offers
@@ -182,7 +187,7 @@ sequenceDiagram
   T->>API: Rate completed service
 ```
 
-If prediction fails or is uncertain, the traveler can select a service category or request towing. If no provider is eligible, no offer is created; the traveler may retry or seek towing. Rejection/expiry returns the request to a state where another eligible provider can be chosen. If the assigned provider cannot repair the vehicle, escalation creates a linked towing request; whether the original request is paused or closed must be explicit and recorded.
+If prediction fails or is uncertain, the traveler can select a service category or request towing. If no provider is eligible, no offer is created; the traveler may retry or seek towing. Rejection/expiry returns the request to a state where another eligible provider can be chosen. Escalation atomically puts the original request in `awaiting_tow` and creates one linked towing request in `searching`. It does not close either request or assign a tow provider.
 
 ## Request state and transitions
 
@@ -205,13 +210,35 @@ stateDiagram-v2
   in_service --> awaiting_tow: escalate
   arrived --> awaiting_tow: escalate
   searching --> awaiting_tow: no compatible mechanic / tow requested
-  awaiting_tow --> completed: original service closed
+  awaiting_tow --> completed: linked tow completed and original closed
   awaiting_tow --> cancelled: authorized cancellation
   completed --> [*]
   cancelled --> [*]
 ```
 
 `awaiting_tow` describes the original request. A linked tow request has its own lifecycle and assignment. A tow escalation does not mean a tow is assigned or completed. Authorization and allowed transitions are server-enforced. Cancellation and completed jobs release provider capacity exactly once. A transition may be rejected if the state or provider availability has changed since display.
+
+## Lifecycle and authorization decisions
+
+These are explicit implementation defaults for supervisor review. They are not a record of supervisor approval.
+
+| Current state | Action and next state | Authorized actor and required checks |
+|---|---|---|
+| None | Create -> `searching` | Traveler owns vehicle; search-point consent is explicit; selected service is supported. Manual service requests may have an empty symptom list. |
+| `searching` | Offer -> `offered` | Request owner selects one provider; recheck approval, discovery consent, both radius limits, vehicle/service capability, online status and remaining capacity. One pending offer at a time. |
+| `offered` | Reject/expire -> `searching` | Intended provider rejects or server expires the offer using server time. A late accept fails. |
+| `offered` | Accept -> `assigned` | Intended provider; unexpired offer; atomically recheck eligibility and reserve capacity across all that provider's requests. |
+| `assigned`, `en_route`, `arrived`, `in_service` | Next normal state | Assigned provider only; require expected request version. Order is `en_route` -> `arrived` -> `in_service` -> `completed`. |
+| `searching`, `arrived`, `in_service` | Escalate -> `awaiting_tow` | Owner, or assigned provider where one exists; reason and expected version required. Create one active child with `selectedCategory=towing`, `towingRequired=true`, and the same traveler/vehicle. Direct tow requests cannot escalate again. |
+| `awaiting_tow` | Close original -> `completed` | Linked tow is completed; assigned original provider closes it, or traveler closes it if the original has no assignment. Child completion alone does not silently close the original. |
+| Any nonterminal state | Cancel -> `cancelled` | Owner, assigned provider, or authorized admin with a reason and expected version. Cancel pending offers and release the reservation exactly once. Cancellation of a parent does not cancel an independently assigned child; the UI must show both statuses. |
+| `completed`, `cancelled` | No further transition | Reject state changes. Repeated terminal operations must never release capacity twice. |
+
+A provider's requested status and effective availability are distinct: searchable means approved, requested status `online`, discovery consent granted, and `activeJobs < workloadLimit`. Completing a request must not force an explicitly offline provider online. While an assigned original request awaits towing, it retains its capacity reservation until explicit closure/cancellation; this conservative default is listed for supervisor review.
+
+Location sharing is off by default and separately consented by each sender for each request. Active tracking states are `assigned`, `en_route`, `arrived`, `in_service`, and `awaiting_tow`, with an assigned counterparty. A child towing request needs its own consent. Discovery consent is managed separately through `PUT /providers/me/location-consent`; withdrawal immediately excludes the provider from discovery and new offers. It does not cancel existing jobs. Coordinate retention remains an institutional decision, with no unapproved retention period asserted.
+
+The provider service radius and the traveler's search radius both apply. Discovery responses omit exact provider base coordinates. Client sockets cannot assign providers or change request state. Reconnection fetches the current version through HTTP; duplicate event IDs are ignored by clients. Store UTC event timestamps and expose authorized request history without location coordinates or credentials.
 
 ## Socket.IO draft event contract
 

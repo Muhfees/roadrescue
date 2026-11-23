@@ -1,0 +1,28 @@
+sequenceDiagram
+  actor T as Traveler
+  participant App as Mobile app
+  participant API as Express API
+  participant ML as ML service
+  participant DB as Database
+  participant P as Selected provider
+  T->>App: Enter vehicle, symptoms and location (with permission)
+  App->>API: POST /predictions
+  API->>ML: Validated model inputs
+  ML-->>API: Probabilities, model version and uncertainty
+  API-->>App: Prediction and decision-support disclaimer
+  T->>App: Confirm or change category and request candidates
+  App->>API: POST /recommendations
+  API->>DB: Find approved, online candidates
+  API->>API: Check radius, capability and capacity, then rank
+  API-->>App: Eligible candidates and ETA availability
+  T->>App: Select provider
+  App->>API: POST /requests and POST /requests/{id}/offers
+  API->>DB: Persist request and expiring offer
+  API-->>P: Authenticated socket event / minimal push
+  P->>API: Accept or reject offer
+  API->>DB: Atomic state/capacity check and assignment
+  API-->>App: Status update
+  Note over App,P: Authorized location sharing only while active and consented
+  P->>API: Arrive, start service, complete or request towing
+  API-->>App: Updated request status
+  T->>API: Rate completed service

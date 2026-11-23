@@ -1,0 +1,22 @@
+stateDiagram-v2
+  [*] --> searching: create
+  searching --> offered: offer to eligible provider
+  offered --> searching: reject or expire
+  offered --> assigned: accept atomically
+  assigned --> en_route: provider starts travel
+  en_route --> arrived: provider arrives
+  arrived --> in_service: work begins
+  in_service --> completed: provider completes
+  searching --> cancelled: traveler cancels
+  offered --> cancelled: traveler cancels
+  assigned --> cancelled: authorized cancellation
+  en_route --> cancelled: authorized cancellation
+  arrived --> cancelled: authorized cancellation
+  in_service --> cancelled: authorized cancellation
+  in_service --> awaiting_tow: escalate
+  arrived --> awaiting_tow: escalate
+  searching --> awaiting_tow: no compatible mechanic / tow requested
+  awaiting_tow --> completed: linked tow completed and original closed
+  awaiting_tow --> cancelled: authorized cancellation
+  completed --> [*]
+  cancelled --> [*]

@@ -1,0 +1,34 @@
+requirement_id,design_or_contract,verification_id,planned_verification,execution_status
+FR-01,/auth/register and /auth/login,V-FR-01,Reject protected operations for missing authentication or wrong role,Not executed - implementation phase
+FR-02,/vehicles and /vehicles/{vehicleId},V-FR-02,Owner can manage vehicle; another account cannot read or change it,Not executed - implementation phase
+FR-03,/predictions and PredictionSymptoms,V-FR-03,Accept supported selected symptom codes and reject empty prediction input,Not executed - implementation phase
+FR-04,Prediction schema,V-FR-04,Return supported probabilities model version uncertainty and disclaimer; allow category correction,Not executed - implementation phase
+FR-05,/requests and /recommendations,V-FR-05,Create manual or towing request with empty symptoms when prediction fails,Not executed - implementation phase
+FR-06,ProviderProfileInput and admin approval,V-FR-06,Save capabilities service radius and price; exclude unapproved providers,Not executed - implementation phase
+FR-07,/providers/me/status and lifecycle table,V-FR-07,Respect online busy offline and workload reservations without forcing offline users online,Not executed - implementation phase
+FR-08,/recommendations and provider location consent,V-FR-08,Enforce both radii consent approval vehicle capability and capacity at boundaries,Not executed - implementation phase
+FR-09,requirements.md ranking clarification,V-FR-09,Verify weight normalization graded terms missing values and deterministic tie rule,Not executed - implementation phase
+FR-10,/recommendations and /requests/{requestId}/offers,V-FR-10,Display candidates and truthful ETA availability; send only the selected offer,Not executed - implementation phase
+FR-11,/offers/{offerId}/decision,V-FR-11,Concurrent acceptance cannot double assign or exceed provider capacity; expired offer fails,Not executed - implementation phase
+FR-12,design.md Socket.IO contract,V-FR-12,Reject unauthorized subscriptions and location updates; reconnect fetches current state,Not executed - implementation phase
+FR-13,ServiceRequest history and StatusEvent,V-FR-13,Every permitted transition records UTC actor type version and state; reject invalid order,Not executed - implementation phase
+FR-14,/requests/{requestId}/tow-escalations,V-FR-14,Create one linked tow atomically; duplicate or stale escalation fails; no implicit assignment,Not executed - implementation phase
+FR-15,/requests/{requestId}/ratings,V-FR-15,Only owner rates completed request once; reject invalid score and duplicate,Not executed - implementation phase
+FR-16,/admin/providers and /admin/audit-logs,V-FR-16,Only admin approves suspends and reads authorized audit records; suspension prevents new offers,Not executed - implementation phase
+FR-17,/device-tokens and request.offer,V-FR-17,Send minimal notification to intended provider; in-app refresh works without push,Not executed - implementation phase
+FR-18,/requests/{requestId}/location-consent,V-FR-18,Consent defaults off; withdrawal and termination stop sharing; child has independent consent,Not executed - implementation phase
+FR-19,design.md location and audit rules,V-FR-19,Logs omit credentials and precise locations; approved access and retention are enforced,Not executed - implementation phase
+FR-20,requirements.md research traceability,V-FR-20,Run identical scenarios and seeds against nearest available baseline; preserve provenance,Not executed - implementation phase
+FR-21,/recommendations empty candidates and nullable ETA,V-FR-21,No candidate and routing failure show retry or towing without fabricated ETA,Not executed - implementation phase
+NFR-01,verification-matrix.csv,V-NFR-01,Trace all Must requirements to executed evidence or an unresolved defect before release,Not executed - implementation phase
+NFR-02,requirements.md NFR-02,V-NFR-02,Report median p95 sample size failures and external routing exclusions against agreed target,Not executed - implementation phase
+NFR-03,design.md atomic assignment and reconnect,V-NFR-03,Exercise simultaneous offers retries expiry disconnect and duplicate submissions,Not executed - implementation phase
+NFR-04,requirements.md NFR-04 and Phase 8 plan,V-NFR-04,Observe consented tasks and calculate SUS only from actual responses against predeclared criterion,Not executed - implementation phase
+NFR-05,openapi.yaml bearerAuth and design authorization,V-NFR-05,Check TLS hashing secrets role ownership validation and unauthorized request denial,Not executed - implementation phase
+NFR-06,design.md consent and ethics-submission.md,V-NFR-06,Verify active-request access separate consent and approved retention/deletion process,Not executed - implementation phase
+NFR-07,design.md architecture,V-NFR-07,Run documented component setup and tests with versioned API and model,Not executed - implementation phase
+NFR-08,requirements.md NFR-08,V-NFR-08,Record actual devices OS versions and network conditions for compatibility runs,Not executed - implementation phase
+NFR-09,Prediction disclaimer and manual towing flow,V-NFR-09,Display uncertainty and editable category without asserting diagnosis or safety,Not executed - implementation phase
+NFR-10,requirements.md research traceability,V-NFR-10,Reproduce runs from data checksums seeds split configuration and package versions,Not executed - implementation phase
+NFR-11,design.md lifecycle and StatusEvent,V-NFR-11,Enforce state version UTC timestamps and single capacity reservation/release,Not executed - implementation phase
+NFR-12,supervisor-review.md and requirements.md,V-NFR-12,Document chosen service limits and actual cost assumptions before hosted deployment,Not executed - implementation phase

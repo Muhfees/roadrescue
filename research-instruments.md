@@ -1,6 +1,6 @@
 # Phase 1 — Research instruments and consent drafts
 
-**Draft for ethics and supervisor approval. Do not recruit or collect data until required approval is granted.** Replace all bracketed fields, check legal/institutional requirements, and translate and back-translate if needed. The survey targets approximately 30–50 vehicle users and the interviews approximately 8–15 mechanics or service providers, subject to approval, access and availability. These are recruitment targets, not results or claims of statistical representativeness.
+**Supervisor acceptance reported by the user on 23 November 2026. Ethics permission and final study settings remain pending. Do not recruit or collect data until required approval is granted.** Replace all bracketed fields, check institutional requirements, and translate and back-translate if needed. The survey targets approximately 30–50 vehicle users and the interviews approximately 8–15 mechanics or service providers, subject to approval, access and availability. These are recruitment targets, not results or claims of statistical representativeness.
 
 ## 1. Collection plan
 
@@ -22,8 +22,10 @@
 ## 2. Participant information sheet — template
 
 **Study:** RoadRescue: A Machine Learning-Based Context-Aware Framework for Real-Time Vehicle Breakdown Assistance and Intelligent Service Provider Matching  
-**Researchers:** [names, department, contact]  
-**Supervisor:** [name and institutional contact]  
+**Researchers:** Mr. M.N.M. Rahman (2021/ICTS/127) and Mr. J.A.M. Hasif (2021/ICTS/70), Department of ICT, Faculty of Technological Studies, University of Vavuniya, Sri Lanka. [Approved researcher contact required.]
+
+**Supervisor:** Mr. V. Senthooran, v.senthooran@vau.ac.lk. Public institutional contact verified on the [department profile](https://fts.vau.ac.lk/dept/index.php/profile/) on 23 November 2026.
+
 **Ethics contact / approval reference:** [contact and reference]
 
 ### Why are we inviting you?
@@ -69,7 +71,7 @@ For an anonymous online survey, use the ethics-approved electronic consent proce
 1. **Which vehicles do you use?** Car / Motorcycle / Both / Other / Prefer not to say.
 2. **How often do you use a vehicle?** Daily / Several times a week / About weekly / Less often / Prefer not to say.
 3. **How many years have you used or driven a car or motorcycle?** Less than 1 / 1–3 / 4–10 / More than 10 / Prefer not to say.
-4. **Have you experienced a vehicle breakdown away from home?** Yes / No / Unsure / Prefer not to say. If no, skip questions 5–9.
+4. **Have you experienced a vehicle breakdown away from home?** Yes / No / Unsure / Prefer not to say. Only Yes continues to questions 5–9; all other answers, including a skipped answer, continue at question 10.
 5. **What did you notice in your most recent breakdown?** Select any: vehicle would not start / dim lights or weak cranking / warning light / loss of power or stalling / unusual noise or vibration / overheating or steam / tyre damage or loss of pressure / braking problem / fuel-related symptom / smoke or leakage / other [optional text] / unsure.
 6. **What did you do first to find assistance?** Called someone I knew / searched online or a map / contacted an assistance service / asked nearby / other [text] / cannot recall.
 7. **What made finding help difficult?** Select any: finding an available provider / knowing what service was needed / vehicle compatibility / distance or travel time / trust or quality / price uncertainty / communication / towing / other [text] / no difficulty.
@@ -77,7 +79,7 @@ For an anonymous online survey, use the ethics-approved electronic consent proce
 9. **Was towing needed?** Yes / No / Unsure / Prefer not to say. Optional: What influenced the decision? [text]
 10. **How confident are you in describing a breakdown using observable symptoms?** 1 Not at all / 2 / 3 / 4 / 5 Very confident / Unsure.
 11. **Which information would help you choose a provider?** Select up to five: provider availability / estimated arrival time / distance / vehicle support / relevant service specialty / rating or review / approximate price / towing equipment / contact details / other [text].
-12. **How important is each item when choosing a provider?** Rate each listed item in Q11 from 1 Not important to 5 Very important, or Not sure. [Use a matrix; include a separate response for each item.]
+12. **How important is each item when choosing a provider?** Rate every fixed item below from 1 Not important to 5 Very important, or Not sure. Answer independently of your Q11 selections: availability, estimated arrival time, distance, vehicle support, service specialty, rating/review, approximate price, towing equipment, and contact details. Do not include the Q11 Other free-text option as a scored matrix row.
 13. **Would you be comfortable entering symptoms to receive a suggested broad service category?** Yes / Maybe / No / Unsure. Optional: Why? [text]
 14. **What concerns would you have about a suggested category?** Optional text; do not identify another person.
 15. **How comfortable would you be sharing your location with an assigned provider during an active request?** 1 Not at all / 2 / 3 / 4 / 5 Very comfortable / Unsure. Optional: What conditions matter to you? [text]
@@ -115,3 +117,7 @@ Do not infer that a requested future feature is approved project scope. Record o
 - Code interview responses into documented themes, keep a coding audit trail and distinguish an individual's view from a finding shared across participants. Use only consented, de-identified quotations.
 - Use findings to revise requirements and categories, with an audit trail from evidence to changes. Mechanic review is not a guarantee of safety or ground truth unless the review protocol supports that claim.
 - Keep real, expert-specified and synthetic records distinguishable; do not fabricate results or use invented participant quotations.
+
+## 7. Review and collection handoff
+
+Names and affiliations above are transcribed from page 1 of the supplied proposal; contact details and approval have not been inferred. Complete the [submission checklist](docs/phase-1/ethics-submission.md) before distributing these instruments. The [collection and analysis guide](docs/phase-1/collection-analysis.md) defines eligibility screening, consent checks, skip logic, denominators, interview coding and the evidence required to close P1-10 through P1-12. Store completed consent and response files in approved private storage, not this repository. Blank templates are under `docs/phase-1/templates/`.

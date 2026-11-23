@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph Clients
+    TM[Traveler mobile app]
+    PM[Provider mobile app]
+    AC[Admin interface or API client]
+  end
+  TM & PM & AC -->|HTTPS and authenticated Socket.IO| API[Express API and real-time gateway]
+  API --> AUTH[Authentication and authorization]
+  API --> REQ[Request and offer lifecycle]
+  API --> MATCH[Eligibility and weighted ranking]
+  API --> TOW[Rule-based towing escalation]
+  API -->|validated prediction request| ML[FastAPI and versioned classifier]
+  API --> DB[(MongoDB)]
+  MATCH --> ROUTE[Routing service or documented estimate]
+  API --> PUSH[FCM push gateway]
+  DB --> EXP[De-identified exports and experiment scripts]
