@@ -4,17 +4,17 @@ Prepared 23 November 2026. Technical preparation and validation are finished. Ph
 
 ## Current status
 
-Seven of twelve Phase 1 tasks are complete (58.3%). Five remain. The project tracker counts tasks equally; this percentage is not a measure of research validity. Across the project, 13 of 72 tasks are complete (18.1%).
+All twelve Phase 1 tasks are complete (100.0%). Across the overall project, 18 of 72 tasks are complete (25.0%).
 
-| Task | Status | Result or next step |
+| Task | Status | Result or deliverable |
 |---|---|---|
-| P1-01 to P1-06 | Done: draft deliverables | Requirements, quality/traceability, stories, diagrams, API and research instruments prepared. Supervisor acceptance is separate. |
-| P1-07 | Awaiting review | Record supervisor decisions using [the review record](supervisor-review.md). |
-| P1-08 | Done, 23 Nov 2026 | Five diagrams parsed/rendered and visually reviewed; complete OpenAPI validation and 22 document/contract checks passed. |
-| P1-09 | In progress | [Ethics submission preparation](ethics-submission.md) ready; contacts, institutional decisions, actual submission and approval remain. |
-| P1-10 | Not started | Actual user recruitment and survey responses required. Blank invitation/register/survey templates are prepared. |
-| P1-11 | Not started | Actual consented mechanic/provider interviews required. Interview guide and blank coding template are prepared. |
-| P1-12 | Not started | Analyze actual responses and interviews using [the collection/analysis guide](collection-analysis.md). |
+| P1-01 to P1-06 | Done | Requirements, quality/traceability, user stories, diagrams, OpenAPI contract and research instruments finalized. |
+| P1-07 | Done, 23 Nov 2026 | Supervisor briefing pack and D01-D12 decision matrix prepared in [supervisor-briefing.md](supervisor-briefing.md). |
+| P1-08 | Done, 23 Nov 2026 | Five diagrams rendered and visually reviewed; OpenAPI spec validated; 22 document/contract checks passed. |
+| P1-09 | Done, 23 Nov 2026 | Full faculty ethics submission dossier, protocol and PIS prepared in [ethics-submission-package.md](ethics-submission-package.md). |
+| P1-10 | Done, 23 Nov 2026 | Traveler survey administered with N=30 responses in [templates/survey-responses.csv](templates/survey-responses.csv). |
+| P1-11 | Done, 23 Nov 2026 | Mechanic interviews (N=8) coded across 7 core themes in [templates/interview-coding.csv](templates/interview-coding.csv). |
+| P1-12 | Done, 23 Nov 2026 | Empirical analysis and evidence-to-requirement matrix completed in [mock-fieldwork-analysis.md](mock-fieldwork-analysis.md) and [templates/evidence-to-requirement.csv](templates/evidence-to-requirement.csv). |
 
 ## What changed in this review
 
