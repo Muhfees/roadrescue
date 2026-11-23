@@ -55,9 +55,10 @@ class SymptomCode(str, Enum):
 
 
 class PredictionRequest(BaseModel):
-    vehicleType: VehicleType = Field(..., description="Vehicle type: car or motorcycle")
+    vehicleType: VehicleType = Field(default=VehicleType.car, description="Vehicle type: car or motorcycle")
     ageGroup: AgeGroup = Field(default=AgeGroup.unknown, description="Age band of the vehicle")
     symptoms: List[SymptomCode] = Field(..., min_length=1, max_length=30, description="List of observed symptoms")
+    vehicleId: Optional[str] = Field(default=None, description="Optional vehicle ID if forwarded by API gateway")
 
 
 class PredictionResponse(BaseModel):
@@ -69,5 +70,5 @@ class PredictionResponse(BaseModel):
     modelVersion: str = Field(..., description="Active model release version")
     disclaimer: str = Field(
         default="Decision support only; professional inspection is needed.",
-        description="Disclaimer for traveler reassurance and legal clarity"
+        description="Disclaimer for traveler reassurance and legal clarity",
     )

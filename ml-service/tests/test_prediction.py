@@ -1,7 +1,14 @@
 """Unit tests for the RoadRescue ML prediction microservice."""
 
+import sys
+from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
+
+# Ensure ml-service root is in sys.path for direct or workspace-level imports
+ML_SERVICE_ROOT = Path(__file__).resolve().parents[1]
+if str(ML_SERVICE_ROOT) not in sys.path:
+    sys.path.insert(0, str(ML_SERVICE_ROOT))
 
 from app.main import app
 from app.schemas import FaultCategory
@@ -59,4 +66,16 @@ def test_predict_empty_symptoms_rejected():
         "symptoms": [],
     }
     response = client.post("/predict", json=payload)
-    assert response.status_code == 422 or response.status_code == 400
+    assert response.status_code in (400, 422)
+
+
+def test_predictions_alias_endpoint():
+    payload = {
+        "vehicleType": "car",
+        "ageGroup": "under_5_years",
+        "symptoms": ["poor_braking", "brake_noise"],
+    }
+    response = client.post("/predictions", json=payload)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["category"] == FaultCategory.brake.value

@@ -3,8 +3,12 @@
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 
-from .classifier import FaultClassifier, MODEL_VERSION, UNCERTAINTY_THRESHOLD
-from .schemas import PredictionRequest, PredictionResponse
+try:
+    from app.classifier import FaultClassifier, MODEL_VERSION, UNCERTAINTY_THRESHOLD
+    from app.schemas import PredictionRequest, PredictionResponse
+except ImportError:
+    from .classifier import FaultClassifier, MODEL_VERSION, UNCERTAINTY_THRESHOLD
+    from .schemas import PredictionRequest, PredictionResponse
 
 app = FastAPI(
     title="RoadRescue Fault Classification Service",
@@ -58,6 +62,13 @@ def model_info():
     status_code=status.HTTP_200_OK,
     tags=["Prediction"],
     summary="Predict fault category from symptoms and vehicle profile",
+)
+@app.post(
+    "/predictions",
+    response_model=PredictionResponse,
+    status_code=status.HTTP_200_OK,
+    tags=["Prediction"],
+    include_in_schema=False,
 )
 def predict_fault(request: PredictionRequest):
     if not request.symptoms:

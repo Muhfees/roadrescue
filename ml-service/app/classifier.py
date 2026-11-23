@@ -4,14 +4,24 @@ import uuid
 from typing import Dict, List, Optional
 import numpy as np
 
-from .schemas import (
-    AgeGroup,
-    FaultCategory,
-    PredictionRequest,
-    PredictionResponse,
-    SymptomCode,
-    VehicleType,
-)
+try:
+    from app.schemas import (
+        AgeGroup,
+        FaultCategory,
+        PredictionRequest,
+        PredictionResponse,
+        SymptomCode,
+        VehicleType,
+    )
+except ImportError:
+    from .schemas import (
+        AgeGroup,
+        FaultCategory,
+        PredictionRequest,
+        PredictionResponse,
+        SymptomCode,
+        VehicleType,
+    )
 
 # Ordered feature list matching Phase 2 taxonomy and experiments/ml
 FEATURE_NAMES: List[str] = [
