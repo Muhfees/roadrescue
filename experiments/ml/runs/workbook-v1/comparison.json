@@ -5,7 +5,7 @@
   "datasetVersion": "0.1.0",
   "taxonomyVersion": "0.1.0",
   "versions": {
-    "python": "3.14.8",
+    "python": "3.12.14",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "scikit-learn": "1.9.1"
