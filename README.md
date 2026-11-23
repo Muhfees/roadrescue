@@ -2,10 +2,12 @@
 
 The repository contains research, system design, dataset engineering, and machine learning models for the RoadRescue prototype (car and motorcycle breakdown assistance with broad fault classification and context-aware provider matching).
 
-**Current Project Stage**: **30 of 72 tasks complete (41.7%)** across the overall project tracker.
+**Current Project Stage**: **44 of 72 tasks complete (61.1%)** across the overall project tracker.
 * **Phase 1 (Requirements & Design)**: **12 / 12 (100.0%)** — Scope, requirements, OpenAPI 3.0.3 contract, Mermaid diagrams, ethics dossier, pilot survey/interview data, and empirical requirements analysis.
 * **Phase 2 (Dataset Engineering)**: **8 / 8 (100.0%)** — 8 broad categories, car/motorcycle symptom mapping, mechanic review protocol, and schema-validated 1,944-record dataset bundle.
 * **Phase 3 (Model Exploration & Evaluation)**: **10 / 10 (100.0%)** — Leakage-resistant 4-fold Stratified Group K-Fold split, Hypothesis H1 supported ($p < 0.001$, 94.7% vs. 20.8% baseline), and uncertainty threshold calibrated ($\tau = 0.50$).
+* **Phase 4 (Microservice Finalization & Containerization)**: **3 / 3 (100.0%)** — FastAPI prediction microservice, trained model loader, and multi-service Docker containerization ([docker-compose.yml](docker-compose.yml)).
+* **Phase 5 (Core Backend & API Gateway Development)**: **11 / 11 (100.0%)** — Express.js gateway, 6 Mongoose models, JWT authentication, AHP multi-criteria provider matching engine, atomic offer dispatch, towing escalation, Socket.IO real-time location streaming, and automated Jest test suite (10/10 tests passed).
 
 The [research proposal](docs/research/RoadRescue_ML_Research_Proposal.pdf) defines the project scope. The [working project tracker](outputs/roadrescue-project-tracker/RoadRescue_Project_Tracker.xlsx) records task status, review decisions and remaining work.
 
@@ -46,6 +48,12 @@ The [research proposal](docs/research/RoadRescue_ML_Research_Proposal.pdf) defin
 - [x] Leakage-resistant 4-fold Stratified Group K-Fold cross-validation executed (Hypothesis H1 supported, $p < 0.001$).
 - [x] Confidence threshold calibrated to $\tau = 0.50$ (retained prediction accuracy $> 96.3\%$).
 - [x] FastAPI prediction service implemented, loaded with trained model, and passing all unit tests.
+- [x] Dockerfile and docker-compose.yml created for multi-service containerization ([docker-compose.yml](docker-compose.yml)).
+- [x] Express.js backend gateway and 6 Mongoose models created with JWT auth & RBAC ([backend/](backend/)).
+- [x] Multi-criteria provider matching engine implemented with AHP weights and dual-radius filters.
+- [x] Atomic single-offer dispatch, 90s expiry, and linked towing escalation implemented.
+- [x] Socket.IO real-time gateway with ephemeral GPS sharing and room authorization implemented.
+- [x] 10/10 Jest integration tests passed for backend matching and API routes.
 
 ---
 
@@ -55,9 +63,12 @@ The [research proposal](docs/research/RoadRescue_ML_Research_Proposal.pdf) defin
 # 1. Run ML microservice unit tests
 .\.venv\Scripts\python.exe -m pytest ml-service/tests/ -v
 
-# 2. Validate dataset bundles
+# 2. Run backend Jest test suite
+npm --prefix backend test
+
+# 3. Validate dataset bundles
 .\.venv\Scripts\python.exe data/schemas/validate_dataset.py data/synthetic/phase-2-fixtures.json experiments/ml/runs/workbook-v1/fault-bundle.json
 
-# 3. Validate OpenAPI 3.0.3 contract
+# 4. Validate OpenAPI 3.0.3 contract
 .\.venv\Scripts\python.exe -m openapi_spec_validator openapi.yaml
 ```
