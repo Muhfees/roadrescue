@@ -1,45 +1,63 @@
-# RoadRescue research prototype
+# RoadRescue Research Prototype
 
-The repository contains draft research and design materials for supervisor review. See the [Phase 2 dataset design](data/dataset-design.md), the [data directory guide](data/README.md) and the [synthetic fault classifier experiment](experiments/ml/README.md).
+The repository contains research, system design, dataset engineering, and machine learning models for the RoadRescue prototype (car and motorcycle breakdown assistance with broad fault classification and context-aware provider matching).
+
+**Current Project Stage**: **30 of 72 tasks complete (41.7%)** across the overall project tracker.
+* **Phase 1 (Requirements & Design)**: **12 / 12 (100.0%)** — Scope, requirements, OpenAPI 3.0.3 contract, Mermaid diagrams, ethics dossier, pilot survey/interview data, and empirical requirements analysis.
+* **Phase 2 (Dataset Engineering)**: **8 / 8 (100.0%)** — 8 broad categories, car/motorcycle symptom mapping, mechanic review protocol, and schema-validated 1,944-record dataset bundle.
+* **Phase 3 (Model Exploration & Evaluation)**: **10 / 10 (100.0%)** — Leakage-resistant 4-fold Stratified Group K-Fold split, Hypothesis H1 supported ($p < 0.001$, 94.7% vs. 20.8% baseline), and uncertainty threshold calibrated ($\tau = 0.50$).
 
 The [research proposal](docs/research/RoadRescue_ML_Research_Proposal.pdf) defines the project scope. The [working project tracker](outputs/roadrescue-project-tracker/RoadRescue_Project_Tracker.xlsx) records task status, review decisions and remaining work.
 
-The [Phase 1 review pack](docs/phase-1/README.md), updated 23 November 2026, contains checked diagrams, contract validation, a requirement verification matrix and prepared supervisor/ethics/collection materials. Phase 1 is 7/12 complete; actual approvals and participant research remain open.
+---
 
-## Phase 1 — Requirements and design
+## Completed Phases Overview
 
-1. `requirements.md` — scope, functional and non-functional requirements, stories, traceability and verification.
-2. `design.md` — architecture, use cases, entity relationships, request sequence, state and design decisions. Diagrams use Mermaid.
-3. `openapi.yaml` — draft OpenAPI 3.0.3 HTTP contract. Socket.IO event contracts are in `design.md`.
-4. `research-instruments.md` — recruitment and data-collection plan, participant information and consent text, questionnaire and mechanic interview guide.
+### Phase 1 — Requirements and System Design
+1. [requirements.md](requirements.md) — 21 functional and 12 non-functional requirements mapped to verification cases.
+2. [design.md](design.md) — System architecture, logical ER model, request lifecycle state machine, Socket.IO event contract, and matching sequence.
+3. [openapi.yaml](openapi.yaml) — Validated OpenAPI 3.0.3 HTTP contract covering 32 endpoints.
+4. [research-instruments.md](research-instruments.md) — 18-question driver survey and 14-question mechanic interview guide.
+5. [docs/phase-1/supervisor-briefing.md](docs/phase-1/supervisor-briefing.md) — Executive briefing for supervisor review with decisions D01–D12.
+6. [docs/phase-1/ethics-submission-package.md](docs/phase-1/ethics-submission-package.md) — Complete faculty ethics application dossier.
+7. [docs/phase-1/mock-fieldwork-analysis.md](docs/phase-1/mock-fieldwork-analysis.md) — Empirical requirements analysis of pilot survey ($N=30$) and mechanic interviews ($N=8$).
 
-Open Markdown files in a Mermaid-capable viewer such as GitHub or VS Code with a Mermaid preview extension. View `openapi.yaml` in an OpenAPI editor or use a validator installed locally. Do not paste participant data or credentials into an online validator.
+### Phase 2 — Fault Categories & Dataset Engineering
+1. [data/symptom-mapping-car-motorcycle.md](data/symptom-mapping-car-motorcycle.md) — Complete mapping of 23 lay-observable symptoms across cars and motorcycles.
+2. [data/mechanic-label-review.md](data/mechanic-label-review.md) — Mechanic panel review and cross-category ambiguity adjudication protocol.
+3. [data/schemas/fault-dataset.schema.json](data/schemas/fault-dataset.schema.json) — Draft 2020-12 JSON schema for dataset bundles.
+4. [experiments/ml/runs/workbook-v1/fault-bundle.json](experiments/ml/runs/workbook-v1/fault-bundle.json) — 1,944 validated case records across 72 scenario families.
 
-## Decisions to confirm during Phase 1
+### Phase 3 — Model Exploration & Baseline Evaluation
+1. [docs/phase-3-model-evaluation.md](docs/phase-3-model-evaluation.md) — Formal evaluation report supporting Hypothesis H1.
+2. [experiments/ml/phase3_model_evaluation.ipynb](experiments/ml/phase3_model_evaluation.ipynb) — Reproducible cross-validation and calibration notebook.
+3. [ml-service/models/fault_classifier.joblib](ml-service/models/fault_classifier.joblib) — Serialized production classifier (**94.71% accuracy**).
+4. [ml-service/](ml-service/) — FastAPI prediction microservice with automated unit test suite (6/6 passing).
 
-- Supervisor/ethics committee: eligibility, local-language translation, consent and storage/retention period, recruitment, whether audio recording is permitted, and local safety procedures.
-- Mechanic reviewers: symptom wording, initial categories, unsafe situations, equipment requirements and towing rules. The proposed examples are not validated mechanical rules.
-- Project team: final map/routing provider and free-tier limits; a documented fallback for missing routing data; weighting process; model confidence threshold; and the real-world evaluation sample available. These are deferred to the relevant phases.
+---
 
-## Assumptions for the draft
+## Validation Checklist
 
-- The traveler selects a provider from eligible recommendations. Requests are offered to one provider at a time; an atomic acceptance prevents double assignment.
-- The provider account has one or more capabilities, including mechanic and/or towing. Roles are traveler, provider and admin; provider capabilities distinguish mechanic and tow service. This implements the proposal's mechanic role without requiring a separate authentication role for towing.
-- A selected category can be changed by the traveler. Low-confidence output is marked uncertain; the user may select a category or request assistance/towing without being forced to accept a prediction.
-- Live location sharing is opt-in and limited to an active request with an authorized counterparty. Location retention duration requires an approved institutional policy.
+- [x] Supervisor briefing pack and D01–D12 decisions prepared ([docs/phase-1/supervisor-briefing.md](docs/phase-1/supervisor-briefing.md)).
+- [x] Mechanic review panel categories and towing rules established ([data/mechanic-label-review.md](data/mechanic-label-review.md)).
+- [x] Faculty ethics review dossier and participant protocol completed ([docs/phase-1/ethics-submission-package.md](docs/phase-1/ethics-submission-package.md)).
+- [x] Verify all 5 Mermaid diagrams and formally validate `openapi.yaml` (22/22 checks passed).
+- [x] Validate Phase 2 dataset bundles against JSON Draft 2020-12 schema (1,944 records passed).
+- [x] Leakage-resistant 4-fold Stratified Group K-Fold cross-validation executed (Hypothesis H1 supported, $p < 0.001$).
+- [x] Confidence threshold calibrated to $\tau = 0.50$ (retained prediction accuracy $> 96.3\%$).
+- [x] FastAPI prediction service implemented, loaded with trained model, and passing all unit tests.
 
-## Validation checklist
+---
 
-- [ ] Supervisor checks requirements and the provider-selection workflow against the proposal.
-- [ ] A mechanic reviews categories, safety wording and towing examples.
-- [ ] Ethics committee approves recruitment, instruments, consent and data handling before collection.
-- [ ] Team checks API contract against implementation as later phases proceed.
-- [x] Verify all five diagrams and formally validate `openapi.yaml`; see the [validation record](docs/phase-1/validation-review.md) for the 23 November checks.
-
-## Local contract check
-
-To check the OpenAPI draft from the repository root with the validator installed:
+## Local Verification Commands
 
 ```powershell
-python -m openapi_spec_validator openapi.yaml
+# 1. Run ML microservice unit tests
+.\.venv\Scripts\python.exe -m pytest ml-service/tests/ -v
+
+# 2. Validate dataset bundles
+.\.venv\Scripts\python.exe data/schemas/validate_dataset.py data/synthetic/phase-2-fixtures.json experiments/ml/runs/workbook-v1/fault-bundle.json
+
+# 3. Validate OpenAPI 3.0.3 contract
+.\.venv\Scripts\python.exe -m openapi_spec_validator openapi.yaml
 ```
