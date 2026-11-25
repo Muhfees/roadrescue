@@ -1,6 +1,15 @@
 const mongoose = require('mongoose');
 
 const serviceRequestSchema = new mongoose.Schema({
+  predictionId: { type: String, maxlength: 150, default: null },
+  clientRequestId: { type: String, maxlength: 100 },
+  history: [{
+    state: { type: String, required: true },
+    actorType: { type: String, required: true },
+    occurredAt: { type: Date, required: true },
+    version: { type: Number, required: true }
+  }],
+  escalationReason: { type: String, maxlength: 300 },
   travelerId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
@@ -99,7 +108,12 @@ const serviceRequestSchema = new mongoose.Schema({
     provider: { type: Boolean, default: false }
   }
 }, {
-  timestamps: true
+  timestamps: true,
+  toJSON: { virtuals: true }
+});
+
+serviceRequestSchema.index({ travelerId: 1, clientRequestId: 1 }, {
+  unique: true, partialFilterExpression: { clientRequestId: { $type: 'string' } }
 });
 
 module.exports = mongoose.model('ServiceRequest', serviceRequestSchema);

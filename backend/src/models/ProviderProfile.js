@@ -1,6 +1,9 @@
 const mongoose = require('mongoose');
+const vehicleTypes = require('./vehicleTypes');
 
 const providerProfileSchema = new mongoose.Schema({
+  approximatePrice: { type: Number, min: 0, default: null },
+  currency: { type: String, minlength: 3, maxlength: 3, default: null },
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
@@ -27,7 +30,7 @@ const providerProfileSchema = new mongoose.Schema({
   },
   vehicleTypes: [{
     type: String,
-    enum: ['car', 'motorcycle']
+    enum: vehicleTypes
   }],
   specialties: [{
     type: String,
@@ -90,7 +93,8 @@ const providerProfileSchema = new mongoose.Schema({
     ratePerKm: { type: Number, default: 0 }
   }
 }, {
-  timestamps: true
+  timestamps: true,
+  toJSON: { virtuals: true }
 });
 
 module.exports = mongoose.model('ProviderProfile', providerProfileSchema);

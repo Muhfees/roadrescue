@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
+const vehicleTypes = require('./vehicleTypes');
 
 const vehicleSchema = new mongoose.Schema({
+  archived: { type: Boolean, default: false },
   ownerId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
@@ -9,7 +11,7 @@ const vehicleSchema = new mongoose.Schema({
   },
   type: {
     type: String,
-    enum: ['car', 'motorcycle'],
+    enum: vehicleTypes,
     required: true
   },
   make: {
@@ -28,7 +30,8 @@ const vehicleSchema = new mongoose.Schema({
     default: 'unknown'
   }
 }, {
-  timestamps: true
+  timestamps: true,
+  toJSON: { virtuals: true }
 });
 
 module.exports = mongoose.model('Vehicle', vehicleSchema);

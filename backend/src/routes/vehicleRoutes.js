@@ -1,42 +1,45 @@
 const express = require('express');
 const Vehicle = require('../models/Vehicle');
-const { authenticate } = require('../middleware/auth');
+const { authenticate, authorize } = require('../middleware/auth');
+const { endpoint, requireThat } = require('../services/http');
 
 const router = express.Router();
+router.use(authenticate, authorize(['traveler']));
 
-router.use(authenticate);
+const owned = req => ({ ownerId: req.user._id, archived: { $ne: true } });
 
-// Get all vehicles owned by authenticated user
-router.get('/', async (req, res) => {
-  try {
-    const vehicles = await Vehicle.find({ ownerId: req.user._id });
-    res.status(200).json(vehicles);
-  } catch (err) {
-    res.status(500).json({ code: 'INTERNAL_ERROR', message: err.message });
-  }
-});
+function fields({ type, make, model, ageGroup }) {
+  requireThat(typeof type === 'string', 400, 'Select a vehicle type');
+  return { type, make, model, ageGroup };
+}
 
-// Create new vehicle
-router.post('/', async (req, res) => {
-  try {
-    const { type, make, model, ageGroup } = req.body;
-    if (!['car', 'motorcycle'].includes(type)) {
-      return res.status(400).json({ code: 'BAD_REQUEST', message: 'Type must be car or motorcycle' });
-    }
+router.get('/', endpoint(async (req, res) => {
+  res.json(await Vehicle.find(owned(req)));
+}));
 
-    const vehicle = new Vehicle({
-      ownerId: req.user._id,
-      type,
-      make,
-      model,
-      ageGroup
-    });
+router.post('/', endpoint(async (req, res) => {
+  const vehicle = new Vehicle({ ...fields(req.body), ownerId: req.user._id });
+  await vehicle.save();
+  res.status(201).json(vehicle);
+}));
 
-    await vehicle.save();
-    res.status(201).json(vehicle);
-  } catch (err) {
-    res.status(500).json({ code: 'INTERNAL_ERROR', message: err.message });
-  }
-});
+router.get('/:id', endpoint(async (req, res) => {
+  const vehicle = await Vehicle.findOne({ ...owned(req), _id: req.params.id });
+  requireThat(vehicle, 404, 'Vehicle not found');
+  res.json(vehicle);
+}));
+
+router.put('/:id', endpoint(async (req, res) => {
+  const vehicle = await Vehicle.findOneAndUpdate({ ...owned(req), _id: req.params.id },
+    { $set: fields(req.body) }, { new: true, runValidators: true });
+  requireThat(vehicle, 404, 'Vehicle not found');
+  res.json(vehicle);
+}));
+
+router.delete('/:id', endpoint(async (req, res) => {
+  const vehicle = await Vehicle.findOneAndUpdate({ ...owned(req), _id: req.params.id }, { archived: true });
+  requireThat(vehicle, 404, 'Vehicle not found');
+  res.sendStatus(204);
+}));
 
 module.exports = router;

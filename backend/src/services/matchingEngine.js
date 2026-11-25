@@ -85,6 +85,13 @@ function rankProviders(providers, searchPoint, criteria) {
       estimatedArrivalMinutes: etaMinutes,
       specialtyMatch: provider.specialties.includes(category),
       towingEquipped: provider.towing,
+      score: Math.round(compositeScore * 1000) / 1000,
+      etaSource: 'estimated',
+      etaMinutes,
+      rating: provider.ratingCount ? provider.ratingAverage : null,
+      approximatePrice: provider.approximatePrice ?? null,
+      currency: provider.currency ?? null,
+      towing: provider.towing,
       compositeScore: Math.round(compositeScore * 1000) / 1000
     });
   }

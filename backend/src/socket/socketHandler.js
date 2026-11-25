@@ -1,88 +1,60 @@
 const jwt = require('jsonwebtoken');
 const { JWT_SECRET } = require('../middleware/auth');
+const User = require('../models/User');
 const ServiceRequest = require('../models/ServiceRequest');
+const ProviderProfile = require('../models/ProviderProfile');
+const { active, participant, envelope } = require('../services/jobs');
+const { validPoint } = require('../services/http');
 
-/**
- * Socket.IO Real-Time Gateway Handler
- * Implements FR-12, FR-18, NFR-06
- */
 function initSocket(io) {
-  // Socket JWT Authentication middleware
-  io.use((socket, next) => {
-    const token = socket.handshake.auth?.token || socket.handshake.query?.token;
-    if (!token) {
-      return next(new Error('Authentication error: Token required'));
-    }
-
+  io.use(async (socket, next) => {
     try {
-      const decoded = jwt.verify(token, JWT_SECRET);
-      socket.user = decoded;
+      const decoded = jwt.verify(socket.handshake.auth?.token || socket.handshake.query?.token, JWT_SECRET);
+      const user = await User.findById(decoded.id).select('role accountStatus');
+      if (!user || user.accountStatus === 'suspended') throw new Error();
+      socket.data.user = user;
+      socket.data.expiresAt = decoded.exp * 1000;
+      socket.join('user:' + user._id);
+      if (user.role === 'provider') {
+        const profile = await ProviderProfile.findOne({ userId: user._id }).select('_id');
+        if (profile) socket.join('profile:' + profile._id);
+      }
       next();
-    } catch (err) {
-      next(new Error('Authentication error: Invalid token'));
+    } catch {
+      next(new Error('Sign in to connect'));
     }
   });
 
-  io.on('connection', (socket) => {
-    console.log(`[Socket] Client connected: ${socket.user.id} (Role: ${socket.user.role})`);
-
-    // Join room for specific service request
-    socket.on('join.request', async ({ requestId }) => {
+  io.on('connection', socket => {
+    const user = socket.data.user;
+    const expires = setTimeout(() => socket.disconnect(true), Math.max(0, socket.data.expiresAt - Date.now()));
+    socket.on('disconnect', () => clearTimeout(expires));
+    socket.on('join.request', async (message = {}) => {
       try {
-        const req = await ServiceRequest.findById(requestId);
-        if (!req) return socket.emit('error', { message: 'Request not found' });
-
-        const isAuthorized =
-          req.travelerId.toString() === socket.user.id ||
-          (req.assignedProviderId && req.assignedProviderId.toString() === socket.user.id) ||
-          socket.user.role === 'admin';
-
-        if (!isAuthorized) {
-          return socket.emit('error', { message: 'Unauthorized room subscription' });
-        }
-
-        socket.join(`request:${requestId}`);
-        console.log(`[Socket] User ${socket.user.id} joined room request:${requestId}`);
-      } catch (err) {
-        socket.emit('error', { message: err.message });
+        const job = await ServiceRequest.findById(message.requestId);
+        if (!await participant(job, user)) return socket.emit('error', { message: 'Request unavailable' });
+        socket.join('request:' + job._id);
+      } catch {
+        socket.emit('error', { message: 'Request unavailable' });
       }
     });
+    socket.on('leave.request', message => socket.leave('request:' + message?.requestId));
 
-    // Ephemeral live GPS location update (strictly during active states with counterparty)
-    socket.on('location.update', async ({ requestId, latitude, longitude }) => {
+    socket.on('location.update', async (data = {}) => {
+      if (!validPoint(data) || socket.data.expiresAt <= Date.now()) return;
       try {
-        const req = await ServiceRequest.findById(requestId);
-        if (!req) return;
-
-        // Active tracking states check
-        const activeStates = ['assigned', 'en_route', 'arrived', 'in_service', 'awaiting_tow'];
-        if (!activeStates.includes(req.state)) return;
-
-        // Check if sender consented
-        const isTraveler = req.travelerId.toString() === socket.user.id;
-        const hasConsent = isTraveler
-          ? req.shareLiveLocation?.traveler
-          : req.shareLiveLocation?.provider;
-
-        if (!hasConsent) return; // Do not relay without explicit consent
-
-        // Relay to authorized room members
-        socket.to(`request:${requestId}`).emit('location.updated', {
-          requestId,
-          senderRole: isTraveler ? 'traveler' : 'provider',
-          latitude,
-          longitude,
-          timestamp: new Date().toISOString()
-        });
-      } catch (err) {
-        console.error('[Socket] Location update error:', err.message);
+        const job = await ServiceRequest.findById(data.requestId);
+        if (!job?.assignedProviderId || !active.includes(job.state)) return;
+        const role = await participant(job, user);
+        if (!role || !job.shareLiveLocation?.[role]) return;
+        const recipient = role === 'traveler' ? 'profile:' + job.assignedProviderId : 'user:' + job.travelerId;
+        io.to(recipient).emit('location.updated', envelope(job._id, {
+          senderRole: role, latitude: data.latitude, longitude: data.longitude, timestamp: new Date().toISOString()
+        }));
+      } catch {
+        socket.emit('error', { message: 'Location update unavailable' });
       }
-    });
-
-    socket.on('disconnect', () => {
-      console.log(`[Socket] Client disconnected: ${socket.user.id}`);
     });
   });
 }
-
 module.exports = initSocket;

@@ -15,7 +15,7 @@ const offerSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['pending', 'accepted', 'rejected', 'expired'],
+    enum: ['pending', 'accepted', 'rejected', 'expired', 'cancelled'],
     default: 'pending',
     index: true
   },
@@ -24,7 +24,9 @@ const offerSchema = new mongoose.Schema({
     required: true
   }
 }, {
-  timestamps: true
+  timestamps: true,
+  toJSON: { virtuals: true }
 });
 
+offerSchema.index({ status: 1, expiresAt: 1 });
 module.exports = mongoose.model('Offer', offerSchema);

@@ -1,44 +1,24 @@
-/**
- * Client service to query the FastAPI ML prediction microservice
- */
-
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://localhost:8000';
 
 async function predictFaultCategory(vehicleType, ageGroup, symptoms) {
   try {
     const response = await fetch(`${ML_SERVICE_URL}/predict`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        vehicleType,
-        ageGroup: ageGroup || 'unknown',
-        symptoms
-      })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ vehicleType, ageGroup: ageGroup || 'unknown', symptoms }),
+      signal: AbortSignal.timeout(7000)
     });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.detail || 'ML Service error');
+    if (response.status === 422) {
+      throw Object.assign(new Error('Check the selected symptom codes.'), { status: 400, code: 'BAD_REQUEST' });
     }
-
+    if (!response.ok) throw new Error('Prediction service unavailable');
     return await response.json();
   } catch (err) {
-    console.error('[MLClient] Prediction request failed:', err.message);
-    // Graceful fallback to rule-informed heuristic if service is restarting
-    return {
-      id: `pred-fallback-${Date.now()}`,
-      category: 'battery_starting',
-      confidence: 0.50,
-      probabilities: { battery_starting: 0.50 },
-      uncertain: true,
-      modelVersion: 'fallback-heuristic-0.1.0',
-      disclaimer: 'Decision support only; professional inspection is needed.'
-    };
+    if (err.status === 400) throw err;
+    throw Object.assign(new Error('Prediction is unavailable. Choose a service category or towing.'), {
+      status: 503, code: 'PREDICTION_UNAVAILABLE'
+    });
   }
 }
 
-module.exports = {
-  predictFaultCategory
-};
+module.exports = { predictFaultCategory };
