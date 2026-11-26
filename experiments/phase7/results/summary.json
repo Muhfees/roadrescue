@@ -1,0 +1,868 @@
+{
+  "classification": {
+    "labelsInMatrixOrder": [
+      "battery_starting",
+      "electrical",
+      "engine",
+      "cooling_overheating",
+      "tyre_wheel",
+      "brake",
+      "fuel_delivery",
+      "transmission_drivetrain"
+    ],
+    "rows": 1854,
+    "families": 64,
+    "testRowsWithTrainingVector": 857,
+    "models": {
+      "prediction": {
+        "accuracy": 0.9158576051779935,
+        "macroF1": 0.9157817429467221,
+        "perClass": {
+          "battery_starting": {
+            "precision": 0.8590425531914894,
+            "recall": 0.8997214484679665,
+            "f1-score": 0.8789115646258503,
+            "support": 359.0
+          },
+          "electrical": {
+            "precision": 0.824468085106383,
+            "recall": 0.775,
+            "f1-score": 0.7989690721649485,
+            "support": 200.0
+          },
+          "engine": {
+            "precision": 0.9225352112676056,
+            "recall": 0.9357142857142857,
+            "f1-score": 0.9290780141843972,
+            "support": 280.0
+          },
+          "cooling_overheating": {
+            "precision": 0.9754601226993865,
+            "recall": 0.8932584269662921,
+            "f1-score": 0.9325513196480938,
+            "support": 178.0
+          },
+          "tyre_wheel": {
+            "precision": 0.9606879606879607,
+            "recall": 0.9775,
+            "f1-score": 0.9690210656753407,
+            "support": 400.0
+          },
+          "brake": {
+            "precision": 0.9624060150375939,
+            "recall": 0.9142857142857143,
+            "f1-score": 0.9377289377289377,
+            "support": 140.0
+          },
+          "fuel_delivery": {
+            "precision": 0.9158415841584159,
+            "recall": 0.925,
+            "f1-score": 0.9203980099502488,
+            "support": 200.0
+          },
+          "transmission_drivetrain": {
+            "precision": 0.9405940594059405,
+            "recall": 0.979381443298969,
+            "f1-score": 0.9595959595959596,
+            "support": 97.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            323,
+            31,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2
+          ],
+          [
+            44,
+            155,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            262,
+            2,
+            0,
+            0,
+            12,
+            3
+          ],
+          [
+            3,
+            1,
+            8,
+            159,
+            4,
+            1,
+            2,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            1,
+            391,
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            10,
+            128,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            12,
+            1,
+            1,
+            1,
+            185,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            95
+          ]
+        ]
+      },
+      "majority": {
+        "accuracy": 0.21574973031283712,
+        "macroF1": 0.044365572315882874,
+        "perClass": {
+          "battery_starting": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 359.0
+          },
+          "electrical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 200.0
+          },
+          "engine": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 280.0
+          },
+          "cooling_overheating": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 178.0
+          },
+          "tyre_wheel": {
+            "precision": 0.21574973031283712,
+            "recall": 1.0,
+            "f1-score": 0.354924578527063,
+            "support": 400.0
+          },
+          "brake": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 140.0
+          },
+          "fuel_delivery": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 200.0
+          },
+          "transmission_drivetrain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 97.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            359,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            200,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            280,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            178,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            400,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            140,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            200,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            97,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "hypotheses": {
+    "H1": {
+      "requests": 1854,
+      "families": 64,
+      "wins": 56,
+      "losses": 5,
+      "ties": 3,
+      "meanDifference": 0.7876489098347595,
+      "ci95": [
+        0.7033391307663966,
+        0.8616915423975843
+      ],
+      "p": 5.645556938604912e-12,
+      "adjustedP": 1.1291113877209824e-11,
+      "supportsDirection": true
+    },
+    "H2": {
+      "requests": 1207,
+      "families": 64,
+      "wins": 62,
+      "losses": 0,
+      "ties": 2,
+      "meanDifference": 0.1539087586246753,
+      "ci95": [
+        0.13648265477172622,
+        0.1722524973504611
+      ],
+      "p": 4.336808689942018e-19,
+      "adjustedP": 1.734723475976807e-18,
+      "supportsDirection": true
+    },
+    "H3": {
+      "requests": 1346,
+      "families": 72,
+      "wins": 40,
+      "losses": 5,
+      "ties": 27,
+      "meanDifference": 0.05956714266769714,
+      "ci95": [
+        0.038492124434454905,
+        0.08314569408140092
+      ],
+      "p": 7.878384167270269e-08,
+      "adjustedP": 7.878384167270269e-08,
+      "supportsDirection": true
+    },
+    "H4": {
+      "requests": 1944,
+      "families": 72,
+      "wins": 60,
+      "losses": 0,
+      "ties": 12,
+      "meanDifference": 0.09254641945802562,
+      "ci95": [
+        0.07771328484944903,
+        0.10738585208971817
+      ],
+      "p": 1.734723475976807e-18,
+      "adjustedP": 5.204170427930421e-18,
+      "supportsDirection": true
+    }
+  },
+  "policies": {
+    "full": {
+      "requests": 1944,
+      "assigned": 1244,
+      "suitable": 591,
+      "offers": 1664,
+      "emptySearches": 528,
+      "exhaustedSearches": 172,
+      "offerOutcomes": {
+        "declined": 262,
+        "accepted": 1244,
+        "expired": 158
+      },
+      "acceptedUnsuitable": 653,
+      "compatibilityRate": 0.47508038585209006,
+      "successRate": 0.30401234567901236,
+      "failedOfferRate": 0.6448317307692307,
+      "meanAssignmentSeconds": 43.22347266881029,
+      "meanEtaMinutes": 29.682475884244372
+    },
+    "nearest": {
+      "requests": 1944,
+      "assigned": 1243,
+      "suitable": 404,
+      "offers": 1654,
+      "emptySearches": 528,
+      "exhaustedSearches": 173,
+      "offerOutcomes": {
+        "declined": 258,
+        "accepted": 1243,
+        "expired": 153
+      },
+      "acceptedUnsuitable": 839,
+      "compatibilityRate": 0.3250201126307321,
+      "successRate": 0.20781893004115226,
+      "failedOfferRate": 0.7557436517533253,
+      "meanAssignmentSeconds": 42.14722445695897,
+      "meanEtaMinutes": 27.375703942075624
+    },
+    "without_fault": {
+      "requests": 1944,
+      "assigned": 1243,
+      "suitable": 407,
+      "offers": 1658,
+      "emptySearches": 528,
+      "exhaustedSearches": 173,
+      "offerOutcomes": {
+        "declined": 259,
+        "accepted": 1243,
+        "expired": 156
+      },
+      "acceptedUnsuitable": 836,
+      "compatibilityRate": 0.3274336283185841,
+      "successRate": 0.20936213991769548,
+      "failedOfferRate": 0.7545235223160435,
+      "meanAssignmentSeconds": 42.593724859211584,
+      "meanEtaMinutes": 28.404666130329847
+    },
+    "stale": {
+      "requests": 1944,
+      "assigned": 1145,
+      "suitable": 527,
+      "offers": 1752,
+      "emptySearches": 543,
+      "exhaustedSearches": 256,
+      "offerOutcomes": {
+        "unavailable": 224,
+        "accepted": 1145,
+        "expired": 141,
+        "declined": 242
+      },
+      "acceptedUnsuitable": 618,
+      "compatibilityRate": 0.46026200873362444,
+      "successRate": 0.27109053497942387,
+      "failedOfferRate": 0.6992009132420092,
+      "meanAssignmentSeconds": 41.44803493449782,
+      "meanEtaMinutes": 29.727510917030568
+    }
+  },
+  "byConfidenceAndTow": {
+    "full": {
+      "explicit_tow": {
+        "requests": 90,
+        "assigned": 36,
+        "suitable": 36,
+        "offers": 50,
+        "emptySearches": 46,
+        "exhaustedSearches": 8,
+        "offerOutcomes": {
+          "accepted": 36,
+          "declined": 10,
+          "expired": 4
+        },
+        "acceptedUnsuitable": 0,
+        "compatibilityRate": 1.0,
+        "successRate": 0.4,
+        "failedOfferRate": 0.28,
+        "meanAssignmentSeconds": 36.666666666666664,
+        "meanEtaMinutes": 31.52777777777778
+      },
+      "high_confidence": {
+        "requests": 1792,
+        "assigned": 1170,
+        "suitable": 543,
+        "offers": 1562,
+        "emptySearches": 467,
+        "exhaustedSearches": 155,
+        "offerOutcomes": {
+          "declined": 244,
+          "accepted": 1170,
+          "expired": 148
+        },
+        "acceptedUnsuitable": 627,
+        "compatibilityRate": 0.4641025641025641,
+        "successRate": 0.30301339285714285,
+        "failedOfferRate": 0.6523687580025608,
+        "meanAssignmentSeconds": 43.554700854700855,
+        "meanEtaMinutes": 29.62905982905983
+      },
+      "low_confidence": {
+        "requests": 62,
+        "assigned": 38,
+        "suitable": 12,
+        "offers": 52,
+        "emptySearches": 15,
+        "exhaustedSearches": 9,
+        "offerOutcomes": {
+          "accepted": 38,
+          "declined": 8,
+          "expired": 6
+        },
+        "acceptedUnsuitable": 26,
+        "compatibilityRate": 0.3157894736842105,
+        "successRate": 0.1935483870967742,
+        "failedOfferRate": 0.7692307692307693,
+        "meanAssignmentSeconds": 39.23684210526316,
+        "meanEtaMinutes": 29.57894736842105
+      }
+    },
+    "nearest": {
+      "explicit_tow": {
+        "requests": 90,
+        "assigned": 36,
+        "suitable": 36,
+        "offers": 48,
+        "emptySearches": 46,
+        "exhaustedSearches": 8,
+        "offerOutcomes": {
+          "accepted": 36,
+          "declined": 9,
+          "expired": 3
+        },
+        "acceptedUnsuitable": 0,
+        "compatibilityRate": 1.0,
+        "successRate": 0.4,
+        "failedOfferRate": 0.25,
+        "meanAssignmentSeconds": 33.22222222222222,
+        "meanEtaMinutes": 31
+      },
+      "high_confidence": {
+        "requests": 1792,
+        "assigned": 1169,
+        "suitable": 359,
+        "offers": 1551,
+        "emptySearches": 467,
+        "exhaustedSearches": 156,
+        "offerOutcomes": {
+          "declined": 237,
+          "accepted": 1169,
+          "expired": 145
+        },
+        "acceptedUnsuitable": 810,
+        "compatibilityRate": 0.30710008554319934,
+        "successRate": 0.20033482142857142,
+        "failedOfferRate": 0.7685364281108962,
+        "meanAssignmentSeconds": 42.42600513259196,
+        "meanEtaMinutes": 27.24465355004277
+      },
+      "low_confidence": {
+        "requests": 62,
+        "assigned": 38,
+        "suitable": 9,
+        "offers": 55,
+        "emptySearches": 15,
+        "exhaustedSearches": 9,
+        "offerOutcomes": {
+          "accepted": 38,
+          "declined": 12,
+          "expired": 5
+        },
+        "acceptedUnsuitable": 29,
+        "compatibilityRate": 0.23684210526315788,
+        "successRate": 0.14516129032258066,
+        "failedOfferRate": 0.8363636363636363,
+        "meanAssignmentSeconds": 42.026315789473685,
+        "meanEtaMinutes": 27.973684210526315
+      }
+    },
+    "without_fault": {
+      "explicit_tow": {
+        "requests": 90,
+        "assigned": 36,
+        "suitable": 36,
+        "offers": 50,
+        "emptySearches": 46,
+        "exhaustedSearches": 8,
+        "offerOutcomes": {
+          "accepted": 36,
+          "declined": 10,
+          "expired": 4
+        },
+        "acceptedUnsuitable": 0,
+        "compatibilityRate": 1.0,
+        "successRate": 0.4,
+        "failedOfferRate": 0.28,
+        "meanAssignmentSeconds": 36.666666666666664,
+        "meanEtaMinutes": 31.52777777777778
+      },
+      "high_confidence": {
+        "requests": 1792,
+        "assigned": 1169,
+        "suitable": 360,
+        "offers": 1556,
+        "emptySearches": 467,
+        "exhaustedSearches": 156,
+        "offerOutcomes": {
+          "declined": 241,
+          "accepted": 1169,
+          "expired": 146
+        },
+        "acceptedUnsuitable": 809,
+        "compatibilityRate": 0.30795551753635586,
+        "successRate": 0.20089285714285715,
+        "failedOfferRate": 0.7686375321336761,
+        "meanAssignmentSeconds": 42.83746792130026,
+        "meanEtaMinutes": 28.271171941830623
+      },
+      "low_confidence": {
+        "requests": 62,
+        "assigned": 38,
+        "suitable": 11,
+        "offers": 52,
+        "emptySearches": 15,
+        "exhaustedSearches": 9,
+        "offerOutcomes": {
+          "accepted": 38,
+          "declined": 8,
+          "expired": 6
+        },
+        "acceptedUnsuitable": 27,
+        "compatibilityRate": 0.2894736842105263,
+        "successRate": 0.1774193548387097,
+        "failedOfferRate": 0.7884615384615384,
+        "meanAssignmentSeconds": 40.71052631578947,
+        "meanEtaMinutes": 29.55263157894737
+      }
+    },
+    "stale": {
+      "explicit_tow": {
+        "requests": 90,
+        "assigned": 32,
+        "suitable": 32,
+        "offers": 49,
+        "emptySearches": 47,
+        "exhaustedSearches": 11,
+        "offerOutcomes": {
+          "accepted": 32,
+          "declined": 10,
+          "expired": 3,
+          "unavailable": 4
+        },
+        "acceptedUnsuitable": 0,
+        "compatibilityRate": 1.0,
+        "successRate": 0.35555555555555557,
+        "failedOfferRate": 0.3469387755102041,
+        "meanAssignmentSeconds": 36.3125,
+        "meanEtaMinutes": 31.21875
+      },
+      "high_confidence": {
+        "requests": 1792,
+        "assigned": 1077,
+        "suitable": 483,
+        "offers": 1645,
+        "emptySearches": 481,
+        "exhaustedSearches": 234,
+        "offerOutcomes": {
+          "unavailable": 208,
+          "accepted": 1077,
+          "expired": 133,
+          "declined": 227
+        },
+        "acceptedUnsuitable": 594,
+        "compatibilityRate": 0.44846796657381616,
+        "successRate": 0.26953125,
+        "failedOfferRate": 0.7063829787234043,
+        "meanAssignmentSeconds": 41.62209842154132,
+        "meanEtaMinutes": 29.685236768802227
+      },
+      "low_confidence": {
+        "requests": 62,
+        "assigned": 36,
+        "suitable": 12,
+        "offers": 58,
+        "emptySearches": 15,
+        "exhaustedSearches": 11,
+        "offerOutcomes": {
+          "accepted": 36,
+          "declined": 5,
+          "expired": 5,
+          "unavailable": 12
+        },
+        "acceptedUnsuitable": 24,
+        "compatibilityRate": 0.3333333333333333,
+        "successRate": 0.1935483870967742,
+        "failedOfferRate": 0.7931034482758621,
+        "meanAssignmentSeconds": 40.80555555555556,
+        "meanEtaMinutes": 29.666666666666668
+      }
+    }
+  },
+  "pairedTimeDifferences": {
+    "nearest": {
+      "jointAssignments": 1243,
+      "assignmentSecondsFullMinusComparator": 0.9332260659694288,
+      "etaMinutesFullMinusComparator": 2.2928399034593725
+    },
+    "without_fault": {
+      "jointAssignments": 1243,
+      "assignmentSecondsFullMinusComparator": 0.48672566371681414,
+      "etaMinutesFullMinusComparator": 1.2638777152051488
+    },
+    "stale": {
+      "jointAssignments": 1144,
+      "assignmentSecondsFullMinusComparator": 1.1005244755244756,
+      "etaMinutesFullMinusComparator": -0.25786713286713286
+    }
+  },
+  "h2ProximityCheck": {
+    "jointLabelledAssignments": 1207,
+    "fullCompatibility": 0.45898922949461474,
+    "nearestCompatibility": 0.30488815244407624
+  },
+  "provenance": {
+    "evidence": "Synthetic workbook records and simulated provider responses",
+    "datasetId": "workbook-v1-synthetic",
+    "datasetVersion": "0.1.0",
+    "taxonomyVersion": "0.1.0",
+    "inputBundleSha256": "451c2e3adadb35a9788a5731c3c3c2104523075addc6b2c84df7dde8b864442f",
+    "sourceSha256LF": {
+      "experiments/phase7/protocol.md": "e8758e6d08f5690ecc5c3881f192de01fc881154038a5bbd710498eb534bdea9",
+      "experiments/phase7/run.py": "29c5f342ca7c356fd83467d01ae51a4d353c84809f1d5bdf401242d6bc26cec5",
+      "experiments/phase7/analysis.py": "5828907c45bfd73e1c92e42cd71ab536394efa4c2f42b7914d0d9ebe98e74a75",
+      "experiments/phase7/scenarios.py": "352e7594521468cc0a2bf6482032a219652e01bcd2001e77f74b18fd72a8a43b",
+      "experiments/phase7/dispatch.cjs": "4be070a2aff64cd205982ece237469a5f0f62f2c5a91f0c828ce47f743dc2614",
+      "experiments/phase7/requirements.txt": "88003fb5427854a013f83442c6786976a50a2cb2529b9aa1d3574f7f040e1741",
+      "data/schemas/fault-dataset.schema.json": "d4a18d144cfb440e695f3deb100b523ce436b246361a75c91d64761f4d8763e7",
+      "experiments/ml/workbook_experiment.py": "8994f370303857b2da5c68479f04930add5a049e4f560c69d453202faf6fe74d",
+      "backend/src/services/matchingEngine.js": "18440c8e3826779904374772e893436069ede60ba3a8a9f783f2c3ab0f3ccf04"
+    },
+    "outputSha256": {
+      "cases.csv": "d92b90df99f57a6a4890897e44bf3de30fb5c842045fe3299401d70c67b59858",
+      "comparison.png": "954d80f4efb6a29cb9085c4f0c61a54a45f6dd90c47dd8a8f6f4f00c1bc26bae",
+      "dispatch.csv": "5f5abfcb0123394612068b01db2ae9ac5ce07122df226d917393df6c2f8d86e7",
+      "scenarios.jsonl.gz": "44c8f896d605482dd96b381abce49e9653a484b58be5498275577a18d75c9133"
+    },
+    "foldSeed": 42,
+    "providerSeed": 7301,
+    "bootstrapSeed": 7302,
+    "bootstrapReplicates": 10000,
+    "features": [
+      "vehicleType=car",
+      "vehicleType=motorcycle",
+      "ageGroup=under_5_years",
+      "ageGroup=5_to_9_years",
+      "ageGroup=10_plus_years",
+      "ageGroup=unknown",
+      "does_not_start",
+      "weak_cranking",
+      "clicking_on_start",
+      "dim_lights",
+      "electrical_accessories_fail",
+      "intermittent_electrical_power",
+      "warning_light",
+      "loss_of_power",
+      "stalling",
+      "rough_running",
+      "unusual_noise",
+      "vibration",
+      "high_temperature_indication",
+      "steam",
+      "smoke",
+      "visible_leak",
+      "tyre_pressure_loss",
+      "visible_tyre_damage",
+      "poor_braking",
+      "brake_noise",
+      "low_fuel_indication",
+      "difficulty_shifting",
+      "drive_not_engaging"
+    ],
+    "folds": [
+      {
+        "fold": 1,
+        "trainRows": 1393,
+        "testRows": 461,
+        "heldOutFamilies": [
+          "wbv1-sc-c1-01",
+          "wbv1-sc-c1-05",
+          "wbv1-sc-c2-04",
+          "wbv1-sc-c2-05",
+          "wbv1-sc-c3-04",
+          "wbv1-sc-c3-05",
+          "wbv1-sc-c4-01",
+          "wbv1-sc-c4-03",
+          "wbv1-sc-c5-03",
+          "wbv1-sc-c5-07",
+          "wbv1-sc-c6-02",
+          "wbv1-sc-c6-08",
+          "wbv1-sc-c7-02",
+          "wbv1-sc-c7-05",
+          "wbv1-sc-c8-01",
+          "wbv1-sc-c8-06"
+        ],
+        "majorityLabel": "tyre_wheel",
+        "logisticAccuracy": 0.9436008676789588,
+        "majorityAccuracy": 0.20824295010845986
+      },
+      {
+        "fold": 2,
+        "trainRows": 1390,
+        "testRows": 464,
+        "heldOutFamilies": [
+          "wbv1-sc-c1-03",
+          "wbv1-sc-c1-06",
+          "wbv1-sc-c2-02",
+          "wbv1-sc-c2-06",
+          "wbv1-sc-c3-02",
+          "wbv1-sc-c3-06",
+          "wbv1-sc-c4-06",
+          "wbv1-sc-c4-08",
+          "wbv1-sc-c5-01",
+          "wbv1-sc-c5-08",
+          "wbv1-sc-c6-04",
+          "wbv1-sc-c6-05",
+          "wbv1-sc-c7-07",
+          "wbv1-sc-c7-08",
+          "wbv1-sc-c8-05",
+          "wbv1-sc-c8-08"
+        ],
+        "majorityLabel": "tyre_wheel",
+        "logisticAccuracy": 0.8879310344827587,
+        "majorityAccuracy": 0.21767241379310345
+      },
+      {
+        "fold": 3,
+        "trainRows": 1389,
+        "testRows": 465,
+        "heldOutFamilies": [
+          "wbv1-sc-c1-02",
+          "wbv1-sc-c1-04",
+          "wbv1-sc-c2-01",
+          "wbv1-sc-c2-08",
+          "wbv1-sc-c3-01",
+          "wbv1-sc-c3-08",
+          "wbv1-sc-c4-02",
+          "wbv1-sc-c4-07",
+          "wbv1-sc-c5-05",
+          "wbv1-sc-c5-06",
+          "wbv1-sc-c6-01",
+          "wbv1-sc-c6-06",
+          "wbv1-sc-c7-01",
+          "wbv1-sc-c7-06",
+          "wbv1-sc-c8-02",
+          "wbv1-sc-c8-07"
+        ],
+        "majorityLabel": "tyre_wheel",
+        "logisticAccuracy": 0.9032258064516129,
+        "majorityAccuracy": 0.221505376344086
+      },
+      {
+        "fold": 4,
+        "trainRows": 1390,
+        "testRows": 464,
+        "heldOutFamilies": [
+          "wbv1-sc-c1-07",
+          "wbv1-sc-c1-08",
+          "wbv1-sc-c2-03",
+          "wbv1-sc-c2-07",
+          "wbv1-sc-c3-03",
+          "wbv1-sc-c3-07",
+          "wbv1-sc-c4-04",
+          "wbv1-sc-c4-05",
+          "wbv1-sc-c5-02",
+          "wbv1-sc-c5-04",
+          "wbv1-sc-c6-03",
+          "wbv1-sc-c6-07",
+          "wbv1-sc-c7-03",
+          "wbv1-sc-c7-04",
+          "wbv1-sc-c8-03",
+          "wbv1-sc-c8-04"
+        ],
+        "majorityLabel": "tyre_wheel",
+        "logisticAccuracy": 0.9288793103448276,
+        "majorityAccuracy": 0.21551724137931033
+      }
+    ],
+    "versions": {
+      "python": "3.12.14",
+      "node": "v24.21.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikitLearn": "1.9.1",
+      "matplotlib": "3.11.2"
+    }
+  }
+}

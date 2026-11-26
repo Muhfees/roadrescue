@@ -2,13 +2,15 @@
 
 The repository contains research, system design, dataset engineering, and machine learning models for the RoadRescue prototype for breakdown assistance. Travelers can register a car, motorcycle or tuk-tuk (`tuk_tuk`) and find compatible providers. The fault classifier supports cars and motorcycles. Tuk-tuk travelers can select a service category or request towing directly.
 
-**Current Project Stage**: **51 of 72 tasks complete (70.8%)** across the overall project tracker.
+**Project progress is 57 of 72 tasks complete (79.2%).**
+
 * **Phase 1 (Requirements & Design)**: **12 / 12 (100.0%)** — Scope, requirements, OpenAPI 3.0.3 contract, Mermaid diagrams, ethics dossier, pilot survey/interview data, and empirical requirements analysis.
 * **Phase 2 (Dataset Engineering)**: **8 / 8 (100.0%)** — 8 broad categories, car/motorcycle symptom mapping, mechanic review protocol, and schema-validated 1,944-record dataset bundle.
-* **Phase 3 (Model Exploration & Evaluation)**: **10 / 10 (100.0%)** — Leakage-resistant 4-fold Stratified Group K-Fold split, Hypothesis H1 supported ($p < 0.001$, 94.7% vs. 20.8% baseline), and uncertainty threshold calibrated ($\tau = 0.50$).
+* **Phase 3 (Model exploration and evaluation)** — **10 of 10 tasks complete**. Across four family-disjoint folds, mean accuracy was 91.59% for logistic regression and 21.57% for the majority classifier. The selected uncertainty threshold was 0.50.
 * **Phase 4 (Microservice Finalization & Containerization)**: **3 / 3 (100.0%)** — FastAPI prediction microservice, trained model loader, and multi-service Docker containerization ([docker-compose.yml](docker-compose.yml)).
 * **Phase 5 (Core Backend & API Gateway Development)**: **11 / 11 (100.0%)** — Express.js gateway, 6 Mongoose models, JWT authentication, AHP multi-criteria provider matching engine, atomic offer dispatch, towing escalation, Socket.IO real-time location streaming, and automated Jest test suite (10/10 tests passed).
 * **Phase 6 (Mobile app)** — **7 of 7 tasks complete**. Verified the traveler and provider journeys with an Android emulator, separate browser sessions and a disposable MongoDB replica set. [Phase 6 verification](tasks/phase-6-verification.md)
+* **Phase 7 (Controlled experiments)** — **6 of 6 tasks complete**. The full matcher assigned a suitable provider on 591 of 1,944 simulated requests (30.4%). Nearest available did so on 404 (20.8%). [Phase 7 experiment report](docs/phase-7-experiments.md)
 
 The [research proposal](docs/research/RoadRescue_ML_Research_Proposal.pdf) defines the project scope. The [working project tracker](outputs/roadrescue-project-tracker/RoadRescue_Project_Tracker.xlsx) records task status, review decisions and remaining work.
 
@@ -34,7 +36,7 @@ The [research proposal](docs/research/RoadRescue_ML_Research_Proposal.pdf) defin
 ### Phase 3 — Model Exploration & Baseline Evaluation
 1. [docs/phase-3-model-evaluation.md](docs/phase-3-model-evaluation.md) — Formal evaluation report supporting Hypothesis H1.
 2. [experiments/ml/phase3_model_evaluation.ipynb](experiments/ml/phase3_model_evaluation.ipynb) — Reproducible cross-validation and calibration notebook.
-3. [ml-service/models/fault_classifier.joblib](ml-service/models/fault_classifier.joblib) — Serialized production classifier (**94.71% accuracy**).
+3. [ml-service/models/fault_classifier.joblib](ml-service/models/fault_classifier.joblib) — Serialized classifier fitted to all labelled cases (**94.71% training accuracy**).
 4. [ml-service/](ml-service/) — FastAPI prediction microservice with automated unit test suite (6/6 passing).
 
 ---
@@ -46,7 +48,7 @@ The [research proposal](docs/research/RoadRescue_ML_Research_Proposal.pdf) defin
 - [x] Faculty ethics review dossier and participant protocol completed ([docs/phase-1/ethics-submission-package.md](docs/phase-1/ethics-submission-package.md)).
 - [x] Verify all 5 Mermaid diagrams and formally validate `openapi.yaml` (22/22 checks passed).
 - [x] Validate Phase 2 dataset bundles against JSON Draft 2020-12 schema (1,944 records passed).
-- [x] Leakage-resistant 4-fold Stratified Group K-Fold cross-validation executed (Hypothesis H1 supported, $p < 0.001$).
+- [x] Four-fold cross-validation kept each scenario family together. The Phase 7 report gives the paired H1 test and quantifies repeated feature vectors across families. [Phase 7 results](docs/phase-7-experiments.md)
 - [x] Confidence threshold calibrated to $\tau = 0.50$ (retained prediction accuracy $> 96.3\%$).
 - [x] FastAPI prediction service implemented, loaded with trained model, and passing all unit tests.
 - [x] Dockerfile and docker-compose.yml created for multi-service containerization ([docker-compose.yml](docker-compose.yml)).
@@ -55,6 +57,7 @@ The [research proposal](docs/research/RoadRescue_ML_Research_Proposal.pdf) defin
 - [x] Atomic single-offer dispatch, 90s expiry, and linked towing escalation implemented.
 - [x] Socket.IO real-time gateway with ephemeral GPS sharing and room authorization implemented.
 - [x] 10/10 Jest integration tests passed for backend matching and API routes.
+- [x] Replayed 7,776 dispatches across four policies. A second run reproduced the five published experiment files byte for byte. [Protocol and reproduction instructions](docs/phase-7-experiments.md#reproduce-the-run)
 
 ---
 
